@@ -85,7 +85,7 @@
   },
   {
     "id": "experience-ipmd",
-    "title": "AI Engineering Intern, IPMD",
+    "title": "AI Engineering Intern, IPMD (Echo AI & EchoSphere Robot, Summer 2026)",
     "tags": [
       "experience",
       "job",
@@ -98,9 +98,12 @@
       "chroma",
       "ai engineering",
       "echosphere",
-      "robot"
+      "robot",
+      "touch engine",
+      "3d model",
+      "particle animations"
     ],
-    "body": "Built the retrieval-augmented generation (RAG) pipeline behind the IPMD Echo AI mobile app, an emotional-AI companion that analyzes a selfie video captured on a phone camera to deliver real-time insights into the user's emotional state. Used LangChain to orchestrate the pipeline, the OpenFace 3.0 model to detect facial expressions from video, and a Chroma vector database to store and retrieve embeddings. Also rebuilt core functionality of the EchoSphere robot's touch engine, classifying raw sensor input into gesture types mapped to distinct emotional response states."
+    "body": "Echo AI: built the retrieval-augmented generation pipeline behind the Echo AI mobile app, orchestrating retrieval with LangChain, detecting facial expressions with OpenFace 3.0 and storing embeddings in a Chroma vector database to turn selfie video into real-time emotional-state insight. EchoSphere robot: rebuilt core functionality of the robot's touch engine, classifying raw sensor input into gesture types mapped to distinct emotional response states; redesigned the robot's 3D model from reference imagery and embedded four emotion particle animations so expressive states render inside the sphere itself."
   },
   {
     "id": "experience-seasnet",
@@ -113,6 +116,20 @@
       "ucla"
     ],
     "body": "Technical support for hundreds of engineering students and faculty daily covering software, hardware, and network issues. Runs training sessions on lab tools and contributes to lab-wide system improvements with the SEASNet technical team."
+  },
+  {
+    "id": "experience-lahacks",
+    "title": "Hackathon Participant, LA Hacks 2026 (Spring 2026)",
+    "tags": [
+      "experience",
+      "hackathon",
+      "la hacks",
+      "lahacks",
+      "ucla",
+      "pauley pavilion",
+      "mlh"
+    ],
+    "body": "Tim attended LA Hacks in Spring 2026, UCLA's student-run 501(c)(3) nonprofit 36-hour hackathon at Pauley Pavilion with 1,000+ student hackers, workshops, mentorship and industry support."
   },
   {
     "id": "certs",
@@ -234,7 +251,7 @@
   },
   {
     "id": "side-okclineups",
-    "title": "OKC Lineup Analytics",
+    "title": "OKC Thunder Software Engineer Project (Basketball Data Solutions, Sept. 2026)",
     "tags": [
       "project",
       "side project",
@@ -248,9 +265,13 @@
       "angular",
       "postgresql",
       "railway",
-      "analytics"
+      "analytics",
+      "software engineer",
+      "typescript",
+      "lineup",
+      "dashboard"
     ],
-    "body": "A lineup dashboard built for the Oklahoma City Thunder software engineer internship technical project. A Django REST API aggregates possession-level data for lineups of one to five players into offensive, defensive and net rating, effective field goal, rebound and turnover percentages. An Angular front end offers sorting, filtering, an offense-versus-defense chart with a minimum-possessions filter, and a player on/off view. Uses PostgreSQL and was deployed to Railway for the submission. The source repo is private, so there is no public link."
+    "body": "A lineup dashboard built for the Oklahoma City Thunder Software Engineer project. A Django REST API aggregates possession-level data for lineups of one to five players into offensive, defensive and net rating, effective field goal, rebound and turnover percentages. An Angular front end offers sorting, filtering, an offense-versus-defense chart with a minimum-possessions filter, and a player on/off view. Uses PostgreSQL and was deployed to Railway for the submission. The dataset is proprietary and the source repo is private, so there is no public link."
   },
   {
     "id": "side-cloner",
@@ -360,7 +381,7 @@
   },
   {
     "id": "side-hoopsrag",
-    "title": "NBA OKC RAG Internship Project",
+    "title": "OKC Thunder Applied AI Engineer Project (Basketball Data Solutions, Sept. 2026)",
     "tags": [
       "project",
       "side project",
@@ -374,9 +395,11 @@
       "basketball",
       "nba",
       "okc thunder",
-      "oklahoma city thunder"
+      "oklahoma city thunder",
+      "applied ai engineer",
+      "basketball data solutions"
     ],
-    "body": "A retrieval-augmented question-answering backend over box scores, game details, recaps and injury notes for a fictional NBA-style league, built for the Oklahoma City Thunder Applied AI Engineer internship take-home and running fully local (Qwen 3.5 2B and nomic-embed-text via Ollama, PostgreSQL with pgvector, FastAPI, Docker). Deterministic entity extraction (players, teams with subject/opponent roles, dates, ordinals) scopes an uncapped SQL row set before any vector search. Margins, scores, ordinals and per-player aggregates are computed in Python so the LLM only picks which rows answer the question; derived fields and evidence citations are recomputed from the selected rows. Abstention is structural: an empty scope, unresolvable selection or missing supporting row returns not-answerable instead of a guess. Runs are reproducible via temperature 0, a fixed seed, and exact-scan retrieval with tie-breaking ORDER BY. The dataset is proprietary and the source repo is private, so there is no public link."
+    "body": "A retrieval-augmented question-answering backend over box scores, game details, recaps and injury notes for a fictional NBA-style league, built for the Oklahoma City Thunder Applied AI Engineer project and running fully local with no hosted inference (Qwen 3.5 2B and nomic-embed-text via Ollama, PostgreSQL with pgvector, FastAPI, Docker). Deterministic entity extraction (players, teams with subject/opponent roles, dates, ordinals) scopes an uncapped SQL row set before any vector search. Margins, scores, ordinals and per-player aggregates are computed in Python so the LLM only picks which rows answer the question; derived fields and evidence citations are recomputed from the selected rows. Abstention is structural: an empty scope, unresolvable selection or missing supporting row returns not-answerable instead of a guess. Runs are reproducible via temperature 0, a fixed seed, and exact-scan retrieval with tie-breaking ORDER BY. The dataset is proprietary and the source repo is private, so there is no public link."
   },
   {
     "id": "side-crewai",
