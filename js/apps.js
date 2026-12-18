@@ -151,7 +151,12 @@
         }
       } catch (err) {
         thinkingEl.remove();
-        appendMessage('Could not reach the assistant. Please try again.', 'error');
+        appendMessage(
+          window.location.protocol === 'file:'
+            ? 'Chat only works on the live site: https://nothing17777-portfolio.vercel.app'
+            : 'Could not reach the assistant. Please try again.',
+          'error'
+        );
       } finally {
         input.disabled = false;
         send.disabled = false;

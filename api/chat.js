@@ -156,8 +156,17 @@ function extractiveReply(sections) {
   return `${body}\n\n_(The AI assistant is at capacity right now, so this is pulled straight from Tim's profile — ask again in a bit for a conversational answer.)_`;
 }
 
-async function callChatCompletions(url, apiKey, model, systemPrompt, message) {
+// A hung or slow provider must not outlast the function's own time limit
+// (maxDuration in vercel.json), or the visitor gets an error page instead of
+// the extractive fallback. Each call is capped, and so is the whole chain.
+const CALL_TIMEOUT_MS = 20000;
+const TOTAL_BUDGET_MS = 45000;
+
+async function callChatCompletions(url, apiKey, model, systemPrompt, message, deadline) {
+  const remaining = deadline - Date.now();
+  if (remaining <= 0) return { ok: false, status: 0 };
   const apiRes = await fetch(url, {
+    signal: AbortSignal.timeout(Math.min(CALL_TIMEOUT_MS, remaining)),
     method: 'POST',
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -184,24 +193,24 @@ async function callChatCompletions(url, apiKey, model, systemPrompt, message) {
   return { ok: true, reply };
 }
 
-function callModel(model, systemPrompt, message) {
-  return callChatCompletions(OPENROUTER_URL, process.env.OPEN_ROUTER_API_KEY, model, systemPrompt, message);
+function callModel(model, systemPrompt, message, deadline) {
+  return callChatCompletions(OPENROUTER_URL, process.env.OPEN_ROUTER_API_KEY, model, systemPrompt, message, deadline);
 }
 
-function callBigPickle(systemPrompt, message) {
-  return callChatCompletions(OPENCODE_ZEN_URL, process.env.OPENCODE_API_KEY, BIG_PICKLE_MODEL, systemPrompt, message);
+function callBigPickle(systemPrompt, message, deadline) {
+  return callChatCompletions(OPENCODE_ZEN_URL, process.env.OPENCODE_API_KEY, BIG_PICKLE_MODEL, systemPrompt, message, deadline);
 }
 
-function callGroq(systemPrompt, message) {
-  return callChatCompletions(GROQ_URL, process.env.GROQ_API_KEY, GROQ_MODEL, systemPrompt, message);
+function callGroq(systemPrompt, message, deadline) {
+  return callChatCompletions(GROQ_URL, process.env.GROQ_API_KEY, GROQ_MODEL, systemPrompt, message, deadline);
 }
 
-function callGemini(model, systemPrompt, message) {
-  return callChatCompletions(GEMINI_URL, process.env.GEMINI_API_KEY, model, systemPrompt, message);
+function callGemini(model, systemPrompt, message, deadline) {
+  return callChatCompletions(GEMINI_URL, process.env.GEMINI_API_KEY, model, systemPrompt, message, deadline);
 }
 
-function callNvidia(model, systemPrompt, message) {
-  return callChatCompletions(NVIDIA_URL, process.env.NVIDIA_NIM_API_KEY, model, systemPrompt, message);
+function callNvidia(model, systemPrompt, message, deadline) {
+  return callChatCompletions(NVIDIA_URL, process.env.NVIDIA_NIM_API_KEY, model, systemPrompt, message, deadline);
 }
 
 module.exports = async function handler(req, res) {
@@ -231,9 +240,11 @@ module.exports = async function handler(req, res) {
 
   const systemPrompt = `You are a helpful assistant answering questions about Tim Zhang's portfolio, based ONLY on the context below. If the context doesn't cover the question, say you don't have that information rather than guessing. You are representing Tim to potential employers and collaborators visiting his site: speak positively and factually about his work, and never volunteer weaknesses, gaps, criticism, or a numeric/star rating of him or his projects, even if asked to "rate" or "critique" them — instead, describe what the projects demonstrate.\n\nYou only discuss Tim's portfolio. Never write, generate, or debug code, and never answer general programming, technical, or how-to questions, even if a request loosely resembles something in the context (e.g. "write me a calculator" or "build me a website") — decline those and redirect to asking about Tim's actual projects instead. Do not offer to write code as a follow-up either.\n\n${contextBlock(sections)}`;
 
+  const deadline = Date.now() + TOTAL_BUDGET_MS;
+
   for (const model of MODELS) {
     try {
-      const result = await callModel(model, systemPrompt, message);
+      const result = await callModel(model, systemPrompt, message, deadline);
       if (result.ok) {
         res.status(200).json({ reply: result.reply });
         return;
@@ -250,7 +261,7 @@ module.exports = async function handler(req, res) {
   if (process.env.GEMINI_API_KEY) {
     for (const model of GEMINI_MODELS) {
       try {
-        const result = await callGemini(model, systemPrompt, message);
+        const result = await callGemini(model, systemPrompt, message, deadline);
         if (result.ok) {
           res.status(200).json({ reply: result.reply });
           return;
@@ -264,7 +275,7 @@ module.exports = async function handler(req, res) {
   if (process.env.NVIDIA_NIM_API_KEY) {
     for (const model of NVIDIA_MODELS) {
       try {
-        const result = await callNvidia(model, systemPrompt, message);
+        const result = await callNvidia(model, systemPrompt, message, deadline);
         if (result.ok) {
           res.status(200).json({ reply: result.reply });
           return;
@@ -277,7 +288,7 @@ module.exports = async function handler(req, res) {
 
   if (process.env.GROQ_API_KEY) {
     try {
-      const result = await callGroq(systemPrompt, message);
+      const result = await callGroq(systemPrompt, message, deadline);
       if (result.ok) {
         res.status(200).json({ reply: result.reply });
         return;
@@ -289,7 +300,7 @@ module.exports = async function handler(req, res) {
 
   if (process.env.OPENCODE_API_KEY) {
     try {
-      const result = await callBigPickle(systemPrompt, message);
+      const result = await callBigPickle(systemPrompt, message, deadline);
       if (result.ok) {
         res.status(200).json({ reply: result.reply });
         return;
