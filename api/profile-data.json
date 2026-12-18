@@ -21,9 +21,10 @@
       "reach",
       "hire",
       "resume",
-      "r\u00e9sum\u00e9"
+      "résumé",
+      "linkedin"
     ],
-    "body": "Reach Tim by email at timzhang.email@gmail.com, or find his code on GitHub at github.com/nothing17777. His full r\u00e9sum\u00e9 is also downloadable from the site (About Me window, or the Resume app in the dock)."
+    "body": "Reach Tim by email at timzhang.email@gmail.com, or find his code on GitHub at github.com/nothing17777. He is on LinkedIn at linkedin.com/in/tim-zhang-ucla. His full résumé is also downloadable from the site (About Me window, or the Resume app in the dock)."
   },
   {
     "id": "tools",
@@ -42,7 +43,7 @@
       "stack",
       "tech stack"
     ],
-    "body": "Tim uses Zapier to wire ChatGPT and Claude directly into daily tools: Gmail (drafting, scheduling, auto-replying to email based on trigger conditions) and Google Drive (on-demand document summaries). He makes extensive daily use of Claude Code \u2014 custom slash commands, skills, and subagents built into a working development loop, not just chat. Also uses Cursor, Codex, and Antigravity as coding agents/editors.\n\nLanguages: Python, TypeScript, C++, HTML, CSS.\n\nMachine learning & computer vision: PyTorch, NumPy, OpenCV, Hugging Face Transformers, PEFT/LoRA, Jupyter Notebook, Google Colab.\n\nWeb frontend: Next.js, React, Vite, Tailwind CSS, Framer Motion, Leaflet.\n\nBackend & data: Node.js, Express, Supabase, MySQL, PostgreSQL, pgvector, Sequelize, Redis, Turso, Recharts, Playwright.\n\nDev tools: Git, Docker.\n\nAI agents & LLM tooling: Google Gemini, LangChain, LangGraph, ChromaDB, Ollama, Streamlit, OpenAI Whisper, CrewAI, Serper, OpenFace 3.0."
+    "body": "Tim uses Zapier to wire ChatGPT and Claude directly into daily tools: Gmail (drafting, scheduling, auto-replying to email based on trigger conditions) and Google Drive (on-demand document summaries). He makes extensive daily use of Claude Code — custom slash commands, skills, and subagents built into a working development loop, not just chat. Also uses Cursor, Codex, and Antigravity as coding agents/editors.\n\nLanguages: Python, TypeScript, JavaScript, C++, HTML, CSS.\n\nMachine learning & computer vision: PyTorch, NumPy, OpenCV, Hugging Face Transformers, PEFT/LoRA, Cellpose, Jupyter Notebook, Google Colab.\n\nWeb frontend: Next.js, React, Vite, Tailwind CSS, Framer Motion, Leaflet, Angular, Chrome Extensions.\n\nBackend & data: Node.js, Express, Django, FastAPI, SQLite, Cloudflare Workers, Supabase, MySQL, PostgreSQL, pgvector, Sequelize, Redis, Turso, Recharts, Playwright.\n\nDev tools: Git, Docker, GitHub Actions, Railway.\n\nAI agents & LLM tooling: Google Gemini, LangChain, LangGraph, ChromaDB, Ollama, Streamlit, OpenAI Whisper, CrewAI, Serper, OpenFace 3.0."
   },
   {
     "id": "coursework",
@@ -54,6 +55,33 @@
       "ucla"
     ],
     "body": "Data Structures & Algorithms, Object-Oriented Programming, Software Design, Introduction to Machine Learning, Foundations of Computer Vision."
+  },
+  {
+    "id": "experience-vacationinn",
+    "title": "Software Engineer Intern, Vacation Inn LA (Nov 2026 - present)",
+    "tags": [
+      "experience",
+      "job",
+      "work",
+      "internship",
+      "current",
+      "vacation inn"
+    ],
+    "body": "Tim's current role: building internal software for a property management company. Project details are private to the company."
+  },
+  {
+    "id": "experience-idx",
+    "title": "Software Engineer Track, IDX Exchange (Sept 2026 - Dec 2026)",
+    "tags": [
+      "experience",
+      "job",
+      "work",
+      "idx exchange",
+      "real estate",
+      "react",
+      "mysql"
+    ],
+    "body": "Remote. Built a property search app over a self-directed 12-week project, collaborating in weekly team check-ins and presenting the final build individually. See the IDX Property Search project for technical details."
   },
   {
     "id": "experience-ipmd",
@@ -68,9 +96,11 @@
       "langchain",
       "openface",
       "chroma",
-      "ai engineering"
+      "ai engineering",
+      "echosphere",
+      "robot"
     ],
-    "body": "Built the retrieval-augmented generation (RAG) pipeline behind the IPMD Echo AI mobile app, an emotional-AI companion that analyzes a selfie video captured on a phone camera to deliver real-time insights into the user's emotional state. Used LangChain to orchestrate the pipeline, the OpenFace 3.0 model to detect facial expressions from video, and a Chroma vector database to store and retrieve embeddings."
+    "body": "Built the retrieval-augmented generation (RAG) pipeline behind the IPMD Echo AI mobile app, an emotional-AI companion that analyzes a selfie video captured on a phone camera to deliver real-time insights into the user's emotional state. Used LangChain to orchestrate the pipeline, the OpenFace 3.0 model to detect facial expressions from video, and a Chroma vector database to store and retrieve embeddings. Also rebuilt core functionality of the EchoSphere robot's touch engine, classifying raw sensor input into gesture types mapped to distinct emotional response states."
   },
   {
     "id": "experience-seasnet",
@@ -162,6 +192,67 @@
     "body": "Group final project for COM SCI 35L (Software Construction): a UCLA-specific delivery request service connecting students who need something delivered on campus with peers willing to help. Real-time interactive campus map (Leaflet / React-Leaflet) tracks requests through Open, Accepted, and Completed states. Full-stack build: React + Vite + Tailwind frontend, Node/Express API, MySQL via Sequelize, Redis-backed sessions, JWT access/refresh token auth, photo-upload delivery confirmation, and route calculation via the OpenRouteService API. Designed collaboratively with a full SDLC artifact set (ER diagram, request/state diagrams, sequence diagrams) before implementation."
   },
   {
+    "id": "side-microscope",
+    "title": "Microscope Monitor - Live Cell Segmentation",
+    "tags": [
+      "project",
+      "side project",
+      "research",
+      "lab",
+      "microscope",
+      "cellpose",
+      "segmentation",
+      "computer vision",
+      "pytorch",
+      "gpu",
+      "fastapi",
+      "react",
+      "sqlite",
+      "python"
+    ],
+    "body": "Watches the folder a lab microscope writes to, segments every image with Cellpose on the workstation GPU, and shows the run live in a browser (FastAPI, SQLite, React, Recharts). Built for full 96-well runs of 15,360 images. On a live run it segmented its first 718 images with zero failures and zero GPU memory errors. Masks were byte-identical to the lab's validated script on every image compared, while cell outlining dropped from up to 12 seconds to 0.2 seconds on a crowded image. Half-written files are never segmented, progress survives restarts, and it reports whether segmentation is keeping up with the microscope. Code: https://github.com/nothing17777/Microscope-monitoring-and-segmentation-app"
+  },
+  {
+    "id": "side-idx",
+    "title": "IDX Property Search",
+    "tags": [
+      "project",
+      "side project",
+      "full-stack",
+      "real estate",
+      "idx exchange",
+      "react",
+      "express",
+      "node",
+      "mysql",
+      "sql",
+      "docker",
+      "leaflet",
+      "performance"
+    ],
+    "body": "A Zillow-style home search over real MLS listing data, built during the 12-week IDX Exchange track with React, Express, MySQL, Leaflet and Docker. Filtered sale and rental search, a map with a price pin for every match, property pages with open houses, and a mortgage calculator. Cut the most complex filter query from 0.848 s to 0.012 s (69x faster) over 55,212 active listings with a composite index, and the newest-first sort from 2.785 s to 0.0003 s. Fixed a race where an older search overwrote newer results. 120 frontend tests run in GitHub Actions on every push. Code: https://github.com/nothing17777/IDX-Exchange-SDE"
+  },
+  {
+    "id": "side-okclineups",
+    "title": "OKC Lineup Analytics",
+    "tags": [
+      "project",
+      "side project",
+      "full-stack",
+      "internship",
+      "basketball",
+      "nba",
+      "okc thunder",
+      "oklahoma city thunder",
+      "django",
+      "angular",
+      "postgresql",
+      "railway",
+      "analytics"
+    ],
+    "body": "A lineup dashboard built for the Oklahoma City Thunder software engineer internship technical project. A Django REST API aggregates possession-level data for lineups of one to five players into offensive, defensive and net rating, effective field goal, rebound and turnover percentages. An Angular front end offers sorting, filtering, an offense-versus-defense chart with a minimum-possessions filter, and a player on/off view. Uses PostgreSQL and was deployed to Railway for the submission. The source repo is private, so there is no public link."
+  },
+  {
     "id": "side-cloner",
     "title": "Website Template Cloner",
     "tags": [
@@ -172,6 +263,21 @@
       "next.js"
     ],
     "body": "An agent-driven pipeline that turns any webpage into a reusable Next.js front-end template: captures the rendered DOM, every stylesheet, and a full-page screenshot, then emits a self-contained app with placeholder copy and imagery. Every value is cited to a selector and property or marked UNVERIFIED, never guessed. The apple.com/iPhone rebuild landed within 1px over a 12,967px page."
+  },
+  {
+    "id": "side-riftdive",
+    "title": "Rift Dive",
+    "tags": [
+      "project",
+      "side project",
+      "league of legends",
+      "game",
+      "trivia",
+      "javascript",
+      "cloudflare workers",
+      "sqlite"
+    ],
+    "body": "A daily League of Legends trivia game: seven prompts, 25 seconds each, and rarer answers dive deeper. The game engine is adapted from the MIT-licensed OpenKrillion; Tim built the League content, question pipeline and answer matching on top. He generated a bank of up to about 140,000 questions from champion data and pro match records, then cut it to about 330 that fans can actually answer. Live: https://nothing17777.github.io/riftdive/ Code: https://github.com/nothing17777/riftdive"
   },
   {
     "id": "side-rift",
@@ -208,6 +314,22 @@
       "quiz"
     ],
     "body": "A 'Higher or Lower' streak quiz comparing two champions' win rates. Animated count-up reveal after each guess, running score bar, and round-by-round guess history. High score and run history persist locally via localStorage. Champion art is pulled live from Riot's Data Dragon CDN."
+  },
+  {
+    "id": "side-jobfill",
+    "title": "Job AI Fillout",
+    "tags": [
+      "project",
+      "side project",
+      "ai agents",
+      "chrome extension",
+      "javascript",
+      "job application",
+      "autofill",
+      "ollama",
+      "llm"
+    ],
+    "body": "A Chrome extension that fills in job applications using the AI chats the user already has, always leaving the Submit button to the user. It extends the MIT-licensed job-apply-assistant by Ari Dawoodi, which provides the form detection and filling, with chat-site support adapted from the MIT-licensed parallel-ai-extension. Tim added support for 12 AI chats through the user's own signed-in session with a fallback order ending at a local Ollama model, direct API connections for 11 providers plus any OpenAI-compatible address, an 'Ask me' mode that shows each AI answer beside its question to use, edit or skip, and a reworked resume import that sorts the whole document into jobs, projects, schools and skills. The code is not published."
   },
   {
     "id": "side-researchradar",
