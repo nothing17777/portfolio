@@ -1492,11 +1492,12 @@ Type 'help' to see available commands.</div>
           <span class="tech-badge tech-badge-text">Node.js</span>
           <span class="tech-badge tech-badge-text">GitHub Actions</span>
         </div>
-        <a class="project-preview" href="https://nothing17777.github.io/ad-signal-lab/" target="_blank" rel="noopener"><img src="assets/previews/preview-ad-signal-lab.jpg" alt="Chart comparing purchases credited to each ad campaign with purchases it caused" loading="lazy"></a>
+        <a class="project-preview" href="https://nothing17777.github.io/ad-signal-lab/" target="_blank" rel="noopener"><img src="assets/previews/preview-ad-signal-lab.jpg" alt="Budget game comparing sales credited to each ad campaign with sales the test group measured" loading="lazy"></a>
         <p>
           Measures how well ads work without exposing the people who saw them. It removes duplicate events, stores only keyed hashes of emails and phone numbers, credits purchases to ads, and adds noise so no one person can be picked out. All data is simulated.
         </p>
         <ul class="findings">
+          <li>Play the live budget game: spend $12,000 a week and find which ads cause sales and which only take the credit. It runs the project&rsquo;s own simulator in the browser.</li>
           <li>Over 30 simulated runs, retargeting ads were credited with an average of <strong>2,401</strong> purchases but caused only <strong>305</strong>.</li>
           <li>Handles <strong>23,353 events per second</strong> in batches of 100, saving each batch to disk before confirming it. Single events are far slower, at 301 per second.</li>
           <li>Four of five kinds of broken data feed were caught in all 180 test runs; missing identifiers were caught in 174.</li>
@@ -1573,11 +1574,12 @@ Type 'help' to see available commands.</div>
           <span class="tech-badge tech-badge-text">JavaScript</span>
           <span class="tech-badge tech-badge-text">GitHub Actions</span>
         </div>
-        <a class="project-preview" href="https://nothing17777.github.io/raft-kv/" target="_blank" rel="noopener"><img src="assets/previews/preview-raft-kv.jpg" alt="Replay of five database servers exchanging messages while one is cut off" loading="lazy"></a>
+        <a class="project-preview" href="https://nothing17777.github.io/raft-kv/" target="_blank" rel="noopener"><img src="assets/previews/preview-raft-kv.jpg" alt="Five live database servers with the leader marked and one part of the network cut off" loading="lazy"></a>
         <p>
           A database that keeps copies on several servers and stays correct when some crash or lose contact. It implements the Raft algorithm from scratch and is tested by a simulator that breaks things on purpose.
         </p>
         <ul class="findings">
+          <li>Crash servers, cut wires and try to make it lose data in the live page. The page runs a JavaScript version of the same rules, and 600 sabotaged test runs lost no confirmed write.</li>
           <li><strong>200,000</strong> simulated runs with crashes, lost messages and network splits, with no correctness failures.</li>
           <li>Caught all six classic Raft mistakes when they were put back in on purpose. The rarest showed up in only 2 of 2,000 runs.</li>
           <li>After the lead server is killed, writes resume in a median of <strong>358&nbsp;ms</strong> over 10 trials.</li>
@@ -1653,13 +1655,15 @@ Type 'help' to see available commands.</div>
         <div class="tech-stack">
           <span class="tech-badge tech-badge-text">C++20</span>
           <span class="tech-badge tech-badge-text">libsodium</span>
+          <span class="tech-badge tech-badge-text">JavaScript</span>
           <span class="tech-badge tech-badge-text">GitHub Actions</span>
         </div>
-        <a class="project-preview" href="https://nothing17777.github.io/private-match/" target="_blank" rel="noopener"><img src="assets/previews/preview-private-match.jpg" alt="Step-by-step view of what the ad platform and the store can each see" loading="lazy"></a>
+        <a class="project-preview" href="https://nothing17777.github.io/private-match/" target="_blank" rel="noopener"><img src="assets/previews/preview-private-match.jpg" alt="Two customer lists being matched, with what each side receives shown below" loading="lazy"></a>
         <p>
           Lets a store and an ad platform learn how many customers they share, and what those customers spent, without showing each other their lists. It follows a published 2020 research protocol. For learning only: it has had no security review.
         </p>
         <ul class="findings">
+          <li>Match two lists live in the browser, then attack them. Plain hashing gives up every sample email in seconds; the protocol gives up none.</li>
           <li>Compares two lists of <strong>100,000</strong> customers in 1.7&nbsp;seconds for the count, or 3.9 with total spending, using 18 threads.</li>
           <li>Shows why sharing hashed emails is not enough: 8,000 of 10,000 made-up emails were guessed back in <strong>0.34&nbsp;seconds</strong>.</li>
           <li>Optional noise makes it harder to work out whether one person is on the list, and the project measures how well that holds up.</li>

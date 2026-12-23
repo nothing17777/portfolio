@@ -2,9 +2,9 @@
 (function () {
   const BEST = [
     ['side-idx', 'Home search over 55,212 listings, 69× faster'],
-    ['side-adsignal', 'Shows what ads really caused'],
-    ['side-privatematch', 'Counts shared customers without sharing lists'],
-    ['side-raft', 'Keeps data correct when servers crash'],
+    ['side-adsignal', 'Spend a budget, find the ads that work'],
+    ['side-privatematch', 'Match two lists, then try to steal them'],
+    ['side-raft', 'Crash servers and try to lose data'],
   ];
   const TRY = [
     ['proj-rge', 'Two real photos joined as you watch'],

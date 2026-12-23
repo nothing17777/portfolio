@@ -324,7 +324,7 @@
       "signals",
       "incrementality"
     ],
-    "body": "Measures how well ads work without exposing the people who saw them. It removes duplicate events, stores only keyed hashes of emails and phone numbers, credits purchases to ads, and adds noise so no one person can be picked out. All data is simulated. Over 30 simulated runs, retargeting ads were credited with an average of 2,401 purchases but caused only 305. Handles 23,353 events per second in batches of 100, saving each batch to disk before confirming it. Single events are far slower, at 301 per second. Four of five kinds of broken data feed were caught in all 180 test runs; missing identifiers were caught in 174. No confirmed event was lost when a test killed the server under load. Live: https://nothing17777.github.io/ad-signal-lab/ Code: https://github.com/nothing17777/ad-signal-lab"
+    "body": "Measures how well ads work without exposing the people who saw them. It removes duplicate events, stores only keyed hashes of emails and phone numbers, credits purchases to ads, and adds noise so no one person can be picked out. All data is simulated. Over 30 simulated runs, retargeting ads were credited with an average of 2,401 purchases but caused only 305. Handles 23,353 events per second in batches of 100, saving each batch to disk before confirming it. Single events are far slower, at 301 per second. Four of five kinds of broken data feed were caught in all 180 test runs; missing identifiers were caught in 174. No confirmed event was lost when a test killed the server under load. Play the live budget game: spend $12,000 a week and find which ads cause sales and which only take the credit. It runs the project’s own simulator in the browser. Live: https://nothing17777.github.io/ad-signal-lab/ Code: https://github.com/nothing17777/ad-signal-lab"
   },
   {
     "id": "side-tracking",
@@ -358,7 +358,7 @@
       "simulation",
       "linearizability"
     ],
-    "body": "A database that keeps copies on several servers and stays correct when some crash or lose contact. It implements the Raft algorithm from scratch and is tested by a simulator that breaks things on purpose. 200,000 simulated runs with crashes, lost messages and network splits, with no correctness failures. Caught all six classic Raft mistakes when they were put back in on purpose. The rarest showed up in only 2 of 2,000 runs. After the lead server is killed, writes resume in a median of 358 ms over 10 trials. About 1,720 writes per second with 64 clients, limited by saving every write to disk. Live: https://nothing17777.github.io/raft-kv/ Code: https://github.com/nothing17777/raft-kv"
+    "body": "A database that keeps copies on several servers and stays correct when some crash or lose contact. It implements the Raft algorithm from scratch and is tested by a simulator that breaks things on purpose. 200,000 simulated runs with crashes, lost messages and network splits, with no correctness failures. Caught all six classic Raft mistakes when they were put back in on purpose. The rarest showed up in only 2 of 2,000 runs. After the lead server is killed, writes resume in a median of 358 ms over 10 trials. About 1,720 writes per second with 64 clients, limited by saving every write to disk. Crash servers, cut wires and try to make it lose data in the live page. The page runs a JavaScript version of the same rules, and 600 sabotaged test runs lost no confirmed write. Live: https://nothing17777.github.io/raft-kv/ Code: https://github.com/nothing17777/raft-kv"
   },
   {
     "id": "side-search",
@@ -393,7 +393,7 @@
       "libsodium",
       "tiktok"
     ],
-    "body": "Lets a store and an ad platform learn how many customers they share, and what those customers spent, without showing each other their lists. It follows a published 2020 research protocol. For learning only: it has had no security review. Compares two lists of 100,000 customers in 1.7 seconds for the count, or 3.9 with total spending, using 18 threads. Shows why sharing hashed emails is not enough: 8,000 of 10,000 made-up emails were guessed back in 0.34 seconds. Optional noise makes it harder to work out whether one person is on the list, and the project measures how well that holds up. 376,000 deliberately broken messages caused no crashes. Live: https://nothing17777.github.io/private-match/ Code: https://github.com/nothing17777/private-match"
+    "body": "Lets a store and an ad platform learn how many customers they share, and what those customers spent, without showing each other their lists. It follows a published 2020 research protocol. For learning only: it has had no security review. Compares two lists of 100,000 customers in 1.7 seconds for the count, or 3.9 with total spending, using 18 threads. Shows why sharing hashed emails is not enough: 8,000 of 10,000 made-up emails were guessed back in 0.34 seconds. Optional noise makes it harder to work out whether one person is on the list, and the project measures how well that holds up. 376,000 deliberately broken messages caused no crashes. Match two lists live in the browser, then attack them. Plain hashing gives up every sample email in seconds; the protocol gives up none. Live: https://nothing17777.github.io/private-match/ Code: https://github.com/nothing17777/private-match"
   },
   {
     "id": "side-battery",
