@@ -262,6 +262,40 @@
     "body": "An interactive heat map for kids covering California's 5,842 public elementary schools, where each school is an ice pop that melts with every hot day. Tim built the website on top of the School Heat Exposure research project and contributed it through 6 merged pull requests. Live: https://nothing17777.github.io/melt-map/ Code: https://github.com/nothing17777/melt-map"
   },
   {
+    "id": "side-battery",
+    "title": "Battery Monitor - Electric Vehicle Pack Simulation",
+    "tags": [
+      "project",
+      "c++",
+      "battery",
+      "electric vehicle",
+      "can bus",
+      "kalman filter",
+      "embedded",
+      "simulation",
+      "safety",
+      "automotive"
+    ],
+    "body": "A C++20 battery monitor tested against a simulated 12-cell electric vehicle pack. It reads cell data from CAN messages with a checksum and rolling counter, estimates state of charge with an extended Kalman filter, and opens the contactors on faults. When both methods start 20 points off, the filter averages 0.49 points of error against 20.02 for coulomb counting; with mismatched cells and a correct starting value the filter is worse, 5.27 against 2.29. Weak internal shorts of 1 ohm and above are mostly missed. It allocates no memory after start-up. Simulation only: it has never run on real cells or a vehicle. Live: https://nothing17777.github.io/battery-monitor/ Code: https://github.com/nothing17777/battery-monitor"
+  },
+  {
+    "id": "side-school",
+    "title": "School Website Kit",
+    "tags": [
+      "project",
+      "typescript",
+      "school",
+      "education",
+      "accessibility",
+      "website",
+      "static site",
+      "spanish",
+      "playwright",
+      "node"
+    ],
+    "body": "A free website kit for small elementary and high schools. Staff edit plain text and spreadsheet files and one command builds the site in English and Spanish: news, calendar, bell schedules with a live countdown, lunch menus, staff directory, documents, search and offline support. The home page is 31.5 kB and loads in 2.1 s on a simulated slow connection. 160 automated tests include accessibility checks on every page. The demo school is invented and no real school uses the kit yet; the Spanish needs review by a fluent speaker. Live: https://nothing17777.github.io/school-site-kit/ Code: https://github.com/nothing17777/school-site-kit"
+  },
+  {
     "id": "side-microscope",
     "title": "Microscope Monitor - Live Cell Segmentation",
     "tags": [

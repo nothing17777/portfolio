@@ -570,6 +570,14 @@ Type 'help' to see available commands.</div>
         </div>
 
         <div class="folder-group-label">full-stack &amp; data</div>
+        <div class="folder-icon" data-app="side-battery" tabindex="0" role="button">
+          <img src="assets/icons/side-battery.svg" alt="" draggable="false">
+          <span>Battery Monitor</span>
+        </div>
+        <div class="folder-icon" data-app="side-school" tabindex="0" role="button">
+          <img src="assets/icons/side-school.svg" alt="" draggable="false">
+          <span>School Website Kit</span>
+        </div>
         <div class="folder-icon" data-app="side-microscope" tabindex="0" role="button">
           <img src="assets/icons/side-microscope.svg" alt="" draggable="false">
           <span>Microscope Monitor</span>
@@ -1255,6 +1263,88 @@ Type 'help' to see available commands.</div>
           <a href="https://nothing17777.github.io/melt-map/" target="_blank" rel="noopener">Live ↗</a>
           <a href="https://github.com/nothing17777/melt-map" target="_blank" rel="noopener">GitHub ↗</a>
           <a href="https://github.com/tylerhoong-rgb/School-Heat-Exposure-/pulls?q=is%3Apr+author%3Anothing17777+is%3Amerged" target="_blank" rel="noopener">Merged PRs ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="win-side-battery" class="mac-window" style="top: 60px; left: 310px; width: 560px; height: 520px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">Battery Monitor</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Side Project &middot; Simulation</span>
+          <span class="tag mono">C++20 &middot; CAN &middot; Kalman filter</span>
+        </div>
+        <h3>Battery Monitor &mdash; Electric Vehicle Pack Simulation</h3>
+        <div class="tech-stack">
+          <span class="tech-badge tech-badge-text">C++20</span>
+          <span class="tech-badge tech-badge-text">JavaScript</span>
+          <span class="tech-badge tech-badge-text">GitHub Actions</span>
+        </div>
+        <a class="project-preview" href="https://nothing17777.github.io/battery-monitor/" target="_blank" rel="noopener"><img src="assets/previews/preview-battery-monitor.jpg" alt="Replay showing voltage and temperature for 12 simulated battery cells" loading="lazy"></a>
+        <p>
+          Watches a simulated 12-cell electric vehicle battery. It reads cell data from CAN messages, estimates the remaining charge, and disconnects the pack when something goes wrong. Everything is simulated; it has never run on real cells.
+        </p>
+        <ul class="findings">
+          <li>When both methods start with a charge estimate 20 points off, the Kalman filter averages <strong>0.49 points</strong> of error and simple current counting stays at <strong>20.02</strong>.</li>
+          <li>The filter loses when the cells don&rsquo;t match its model and the starting charge is already right: 5.27 points against 2.29.</li>
+          <li>In 200 simulated runs each, it caught every over-voltage, over-temperature, stuck-sensor and lost-message fault. Weak internal shorts (1&nbsp;ohm and above) are mostly missed.</li>
+          <li>No memory allocation after start-up, checked by a test; also tested with address, undefined-behavior and thread sanitizers.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://nothing17777.github.io/battery-monitor/" target="_blank" rel="noopener">Live ↗</a>
+          <a href="https://github.com/nothing17777/battery-monitor" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="win-side-school" class="mac-window" style="top: 60px; left: 330px; width: 560px; height: 520px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">School Website Kit</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Side Project &middot; Education</span>
+          <span class="tag mono">TypeScript &middot; Static site</span>
+        </div>
+        <h3>School Website Kit</h3>
+        <div class="tech-stack">
+          <span class="tech-badge tech-badge-text">TypeScript</span>
+          <span class="tech-badge tech-badge-text">Node.js</span>
+          <span class="tech-badge tech-badge-text">Playwright</span>
+        </div>
+        <a class="project-preview" href="https://nothing17777.github.io/school-site-kit/" target="_blank" rel="noopener"><img src="assets/previews/preview-school-site-kit.jpg" alt="Home page of the invented Thistlewhistle School" loading="lazy"></a>
+        <p>
+          A free website kit for small elementary and high schools. Office staff edit plain text and spreadsheet files, and one command builds the whole site in English and Spanish. The demo school is invented.
+        </p>
+        <ul class="findings">
+          <li>The home page is <strong>31.5&nbsp;kB</strong> and loads in 2.1&nbsp;s on a simulated slow phone connection.</li>
+          <li>Has news, a calendar, bell schedules with a live countdown, lunch menus, a staff directory and offline support.</li>
+          <li>Mistakes in the content files are explained in plain language, with the file and line to fix.</li>
+          <li>160 automated tests, including accessibility checks on every page in both languages. The Spanish still needs review by a fluent speaker.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://nothing17777.github.io/school-site-kit/" target="_blank" rel="noopener">Live ↗</a>
+          <a href="https://github.com/nothing17777/school-site-kit" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </article>
 
