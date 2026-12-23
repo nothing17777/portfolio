@@ -9,6 +9,7 @@
     resume: 'Resume',
     contact: 'Contact',
     claude: 'AI Assistant',
+    browser: 'Browser',
   };
 
   const APP_ALIASES = {
@@ -34,7 +35,8 @@
         print(`Available commands:
   help                 show this list
   open &lt;app&gt;           open a window (about, academics, projects,
-                       tools, certs, experience, resume, contact, assistant)
+                       tools, certs, experience, resume, contact, assistant,
+                       browser, or any project name, like raft)
   clear                clear this terminal`);
       } else if (lower === 'clear') {
         output.innerHTML = '';
@@ -44,6 +46,10 @@
         if (APP_NAMES[target]) {
           window.WM.open(target);
           print(`Opening ${APP_NAMES[target]}…`);
+        } else if (window.Projects.find(target)) {
+          const project = window.Projects.find(target);
+          window.Projects.open(project.id);
+          print(`Opening ${project.name}…`);
         } else {
           print(`open: unknown app "${target}"`);
         }

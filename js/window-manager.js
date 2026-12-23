@@ -14,6 +14,31 @@
     if (!win) return;
     highestZ += 1;
     win.style.zIndex = highestZ;
+    if (win.style.display === 'flex') markActive(win);
+  }
+
+  // Windows that are open and not minimized or on their way out, front one first.
+  function openedWindows() {
+    return Array.from(document.querySelectorAll('.mac-window'))
+      .filter((w) => w.style.display === 'flex' && !w.classList.contains('is-closing') && !w.classList.contains('is-minimizing'))
+      .sort((a, b) => (Number(b.style.zIndex) || 0) - (Number(a.style.zIndex) || 0));
+  }
+
+  function markActive(win) {
+    document.querySelectorAll('.mac-window.is-active').forEach((w) => { if (w !== win) w.classList.remove('is-active'); });
+    if (win) win.classList.add('is-active');
+    document.dispatchEvent(new CustomEvent('wm:change'));
+  }
+
+  // What clicking an icon does. Apps can replace it (a live project opens in the
+  // Browser), but an open or minimized window always just comes back.
+  const handlers = {};
+  function launch(appId) {
+    const win = getWin(appId);
+    const icon = dockIconFor(appId);
+    const running = win && (win.style.display === 'flex' || (icon && icon.classList.contains('is-running')));
+    if (handlers[appId] && !running) handlers[appId]();
+    else openWindow(appId);
   }
 
   function dockIconFor(appId) {
@@ -105,6 +130,7 @@
       }, { once: true });
     }
     removeRunningIcon(appId);
+    markActive(openedWindows()[0]);
   }
 
   // Minimize: same end state as closeWindow (display: none) but the dock
@@ -128,6 +154,7 @@
     if (dockIcon) {
       dockIcon.classList.add('is-running', 'is-minimized');
     }
+    markActive(openedWindows()[0]);
   }
 
   function toggleMaximize(win) {
@@ -274,12 +301,12 @@
         delete el.dataset.justDragged;
         return;
       }
-      openWindow(el.dataset.app);
+      launch(el.dataset.app);
     });
     el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openWindow(el.dataset.app);
+        launch(el.dataset.app);
       }
     });
     el.addEventListener('mousedown', (e) => {
@@ -491,7 +518,7 @@
       wireIconInteraction(el);
     });
     document.querySelectorAll('[data-open]').forEach((el) => {
-      el.addEventListener('click', () => openWindow(el.dataset.open));
+      el.addEventListener('click', () => launch(el.dataset.open));
     });
   }
 
@@ -539,11 +566,11 @@
       const maxBtn = win.querySelector('.max-btn');
 
       header.addEventListener('mousedown', (e) => {
-        if (e.target.closest('.control-btn') || win.classList.contains('is-maximized')) return;
+        if (e.target.closest('button') || win.classList.contains('is-maximized')) return;
         dragStart(win, e.clientX, e.clientY);
       });
       header.addEventListener('touchstart', (e) => {
-        if (e.target.closest('.control-btn') || win.classList.contains('is-maximized')) return;
+        if (e.target.closest('button') || win.classList.contains('is-maximized')) return;
         const t = e.touches[0];
         dragStart(win, t.clientX, t.clientY);
       }, { passive: true });
@@ -553,7 +580,7 @@
       if (minBtn) minBtn.addEventListener('click', () => minimizeWindow(idOf(win)));
       if (maxBtn) maxBtn.addEventListener('click', () => toggleMaximize(win));
       header.addEventListener('dblclick', (e) => {
-        if (e.target.closest('.control-btn')) return;
+        if (e.target.closest('button')) return;
         toggleMaximize(win);
       });
 
@@ -624,28 +651,28 @@
     win.style.top = `${Math.max(top + 16, top + (bottom - top - rect.height) / 2)}px`;
   }
 
-  // First-visit layout: About Me beside the best projects, so a visitor sees who
+  // First-visit layout: About Me beside the Browser showing the projects, so a visitor sees who
   // this is and what the work looks like without opening a folder. Positions are
   // fixed px, like the rest of this file's window placements.
   function openDefaultWindows() {
     // On mobile, windows are full-screen, so show only About Me. It links to the projects.
     if (isMobile()) return openWindow('about');
     const about = getWin('about');
-    const highlights = getWin('highlights');
-    const gap = 60;
+    const browser = getWin('browser');
+    const gap = 30;
     const iconClearance = 140; // keep clear of the desktop icon column on the left
     const rightMargin = 16;
     // Center the About Me + Best projects pair as a group on the desktop
     // (Tools and Framework no longer opens by default, so there's no
     // third window to balance against on the right).
     const aboutW = about ? about.getBoundingClientRect().width || 420 : 420;
-    const highlightsW = highlights ? highlights.getBoundingClientRect().width || 620 : 620;
-    const highlightsH = highlights ? highlights.getBoundingClientRect().height || 460 : 460;
-    const sideBySideWidth = aboutW + gap + highlightsW;
+    const browserW = browser ? browser.getBoundingClientRect().width || 620 : 620;
+    const browserH = browser ? browser.getBoundingClientRect().height || 460 : 460;
+    const sideBySideWidth = aboutW + gap + browserW;
     const fitsSideBySide = iconClearance + sideBySideWidth + rightMargin <= window.innerWidth;
     const dock = document.querySelector('.dock');
     const dockTop = dock ? dock.getBoundingClientRect().top : window.innerHeight - 90;
-    const maxHighlightsTop = Math.max(70, Math.round(dockTop - 16 - highlightsH));
+    const maxBrowserTop = Math.max(70, Math.round(dockTop - 16 - browserH));
 
     if (fitsSideBySide) {
       const startX = Math.max(
@@ -657,15 +684,15 @@
         about.style.left = `${startX}px`;
         openWindow('about');
       }
-      if (highlights) {
+      if (browser) {
         // Left lower than About Me so the gap above it (between the menubar
         // and this window) stays open for the basketball hoop/ball, which
         // centers itself in that gap — see js/basketball.js. Clamped above
         // the dock so short viewports don't hide it.
-        highlights.style.top = `${Math.min(420, maxHighlightsTop)}px`;
-        highlights.style.left = `${startX + aboutW + gap}px`;
-        openWindow('highlights');
-        focusWindow('highlights');
+        browser.style.top = `${Math.min(330, maxBrowserTop)}px`;
+        browser.style.left = `${startX + aboutW + gap}px`;
+        openWindow('browser');
+        focusWindow('browser');
       }
     } else {
       // Not enough width to tile side by side (narrow desktop/tablet
@@ -684,14 +711,14 @@
         if (aboutH < naturalAboutH) about.style.height = `${Math.round(aboutH)}px`;
         openWindow('about');
       }
-      if (highlights) {
-        const highlightsTop = Math.round(stackTop + aboutH + gapV);
-        const highlightsAvailH = Math.max(minWinH, dockTop - 16 - highlightsTop);
-        highlights.style.top = `${highlightsTop}px`;
-        highlights.style.left = `${iconClearance}px`;
-        highlights.style.height = `${Math.round(Math.min(highlightsH, highlightsAvailH))}px`;
-        openWindow('highlights');
-        focusWindow('highlights');
+      if (browser) {
+        const browserTop = Math.round(stackTop + aboutH + gapV);
+        const browserAvailH = Math.max(minWinH, dockTop - 16 - browserTop);
+        browser.style.top = `${browserTop}px`;
+        browser.style.left = `${iconClearance}px`;
+        browser.style.height = `${Math.round(Math.min(browserH, browserAvailH))}px`;
+        openWindow('browser');
+        focusWindow('browser');
       }
     }
   }
@@ -704,5 +731,20 @@
     openDefaultWindows();
   });
 
-  window.WM = { open: openWindow, close: closeWindow, focus: focusWindow };
+  // While the mouse is down, iframes must not swallow the drag (see css/mac.css).
+  document.addEventListener('mousedown', () => document.body.classList.add('is-pressing'), true);
+  ['mouseup', 'blur'].forEach((type) => window.addEventListener(type, () => document.body.classList.remove('is-pressing'), true));
+
+  window.WM = {
+    open: openWindow,
+    close: closeWindow,
+    focus: focusWindow,
+    minimize: minimizeWindow,
+    zoom: (appId) => toggleMaximize(getWin(appId)),
+    launch,
+    handlers,
+    opened: () => openedWindows().map(idOf),
+    active: () => (openedWindows()[0] ? idOf(openedWindows()[0]) : null),
+    title: (appId) => getWin(appId).querySelector('.window-title').textContent.trim(),
+  };
 })();

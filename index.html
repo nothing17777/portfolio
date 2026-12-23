@@ -14,11 +14,9 @@
   <meta name="twitter:title" content="Tim Zhang — Software Engineering">
   <meta name="twitter:description" content="Computer science at UCLA, graduating May 2028. Looking for a summer 2027 software engineering internship.">
   <meta name="twitter:image" content="https://nothing17777-portfolio.vercel.app/assets/share.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/os.css">
   <link rel="stylesheet" href="css/apps.css">
+  <link rel="stylesheet" href="css/mac.css">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -27,12 +25,16 @@
 
   <div class="menubar">
     <div class="menubar-left">
-      <span class="menubar-logo">TZ</span>
-      <span class="menubar-item">File</span>
-      <span class="menubar-item">Edit</span>
-      <span class="menubar-item">View</span>
+      <button type="button" class="menubar-logo" data-menu="logo" aria-label="Tim Zhang menu"><b>TZ</b></button>
+      <span id="menubar-app">Desktop</span>
+      <button type="button" data-menu="file">File</button>
+      <button type="button" data-menu="view">View</button>
+      <button type="button" data-menu="go">Go</button>
+      <button type="button" data-menu="window">Window</button>
+      <button type="button" data-menu="help">Help</button>
     </div>
     <div class="menubar-right">
+      <button type="button" id="menubar-search" aria-label="Search"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="6" r="4.5"/><path d="m9.500 9.500 3.500 3.500"/></svg></button>
       <span id="menubar-clock" class="menubar-clock"></span>
     </div>
   </div>
@@ -129,35 +131,31 @@ Type 'help' to see available commands.</div>
         <a class="about-btn" href="https://www.linkedin.com/in/tim-zhang-ucla/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="about-btn" href="mailto:timzhang.email@gmail.com">Email</a>
         <button type="button" class="about-btn" data-open="experience">Experience</button>
-        <button type="button" class="about-btn about-projects" data-open="highlights">Best projects</button>
+        <button type="button" class="about-btn about-projects" data-open="browser">See my projects</button>
       </div>
     </div>
   </div>
 
-  <div id="win-highlights" class="mac-window" style="top: 90px; left: 140px; width: 560px; height: 430px;">
+  <div id="win-browser" class="mac-window browser-window" style="top: 330px; left: 600px; width: 700px; height: 480px;">
     <div class="window-header">
       <div class="window-controls">
         <button class="control-btn close-btn" aria-label="Close"></button>
         <button class="control-btn min-btn" aria-label="Minimize"></button>
         <button class="control-btn max-btn" aria-label="Maximize"></button>
       </div>
-      <div class="window-title">Best Projects</div>
+      <div class="window-title">Browser</div>
+      <div class="browser-tabs"></div>
+      <button type="button" class="browser-new" aria-label="New tab">+</button>
     </div>
-    <div class="window-content prose-app highlights-app">
-      <button type="button" class="highlight" data-open="side-idx">
-        <img src="assets/previews/preview-idx-property-search.jpg" alt="" width="180" height="82">
-        <span><strong>IDX Property Search</strong>Home search over 55,212 listings. Made the slowest search 69&times; faster.</span>
-      </button>
-      <button type="button" class="highlight" data-open="side-adsignal">
-        <img src="assets/previews/preview-ad-signal-lab.jpg" alt="" width="180" height="82">
-        <span><strong>Ad Signal Lab</strong>Measures what ads really caused while hiding who saw them.</span>
-      </button>
-      <button type="button" class="highlight" data-open="side-raft">
-        <img src="assets/previews/preview-raft-kv.jpg" alt="" width="180" height="82">
-        <span><strong>Raft Database</strong>Keeps data correct when servers crash. No failures in 200,000 simulated runs.</span>
-      </button>
-      <button type="button" class="about-btn" data-open="sideprojects">All projects and open source</button>
-    </div>
+    <form class="browser-bar">
+      <button type="button" class="browser-back" aria-label="Back"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button type="button" class="browser-forward" aria-label="Forward"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></button>
+      <button type="button" class="browser-reload" aria-label="Reload"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a5 5 0 1 1-1.500-3.500M13 2v3h-3"/></svg></button>
+      <input class="browser-address" type="text" aria-label="Address or project name" placeholder="Type a project name" autocomplete="off" spellcheck="false">
+      <button type="button" class="browser-details">About this project</button>
+      <a class="browser-external" target="_blank" rel="noopener" aria-label="Open in a real tab" title="Open in a real tab"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h4v4M13 3 7 9M11 9.500V13H3V5h3.500"/></svg></a>
+    </form>
+    <div class="browser-panes"></div>
   </div>
 
   <div id="win-tools" class="mac-window" style="top: 100px; left: 240px; width: 560px; height: 760px;">
@@ -575,7 +573,7 @@ Type 'help' to see available commands.</div>
     </div>
   </div>
 
-  <div id="win-sideprojects" class="mac-window" style="top: 60px; left: 260px; width: 460px; height: 440px;">
+  <div id="win-sideprojects" class="mac-window" style="top: 60px; left: 220px; width: 700px; height: 480px;">
     <div class="window-header">
       <div class="window-controls">
         <button class="control-btn close-btn" aria-label="Close"></button>
@@ -2209,6 +2207,14 @@ Type 'help' to see available commands.</div>
   <!-- WINDOWS: added in Tasks 9-10 -->
 
   <div class="dock">
+    <div class="dock-icon" data-app="launchpad" tabindex="0" role="button">
+      <img class="dock-icon-img" src="assets/icons/launchpad.svg" alt="" width="40" height="40" draggable="false">
+      <span>Launchpad</span>
+    </div>
+    <div class="dock-icon" data-app="browser" tabindex="0" role="button">
+      <img class="dock-icon-img" src="assets/icons/browser.svg" alt="" width="40" height="40" draggable="false">
+      <span>Browser</span>
+    </div>
     <div class="dock-icon" data-app="terminal" tabindex="0" role="button">
       <img class="dock-icon-img" src="assets/icons/terminal.svg" alt="" width="40" height="40" draggable="false">
       <span>Terminal</span>
@@ -2230,6 +2236,9 @@ Type 'help' to see available commands.</div>
   </div>
 
   <script src="js/window-manager.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/browser.js"></script>
+  <script src="js/mac.js"></script>
   <script src="js/apps.js"></script>
   <script src="js/cat-wallpaper.js"></script>
   <script src="js/mascot.js"></script>

@@ -112,7 +112,7 @@
       // over that window's column, so the default layout doesn't bury
       // them. Fall back to centering on the full desktop if that window
       // isn't open or doesn't leave enough room.
-      const claudeWin = document.getElementById('win-highlights');
+      const claudeWin = document.getElementById('win-browser');
       const claudeRect = claudeWin && claudeWin.style.display === 'flex'
         ? claudeWin.getBoundingClientRect() : null;
       const clearTop = menubarH + 20;
