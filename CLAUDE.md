@@ -14,6 +14,8 @@ Deployed via Vercel's GitHub integration (auto-deploy on push to `main`). `OPENR
 
 ## Structure and conventions
 
+**Two versions of the site.** `index.html` + `css/home.css` is the plain front page recruiters see first: experience, four best projects, open source, more projects, education. `desktop.html` + `css/os.css`, `css/apps.css` and `js/` is the Mac desktop version, with a window for every project. Where the notes below say `index.html` for project cards, windows or `#win-tools`, they mean `desktop.html`. Update both pages when a job, a best project or an open source status changes. `assets/share.png` is the link preview image.
+
 - `index.html` — the entire main page. All content is literal text in `<h3>`/`<p>`/`<li>`; edit it directly, there is no templating.
 - `styles.css` — the *only* stylesheet, shared by `index.html` and every write-up page. Design tokens (colors, fonts, `--measure`, `--edge`) are CSS custom properties in `:root` at the top; retheme there rather than editing individual rules. Roughly the first ~360 lines style the main page; from `.writeup-nav` (~line 363) down styles the write-up pages.
 - `write-ups/*.html` — one standalone long-form page per academic project. They are hand-written HTML that link back with `../styles.css` and `../index.html#projects`, and reuse the `writeup-*` class family (`writeup-nav`, `writeup-header`, `writeup-body`, `writeup-section`, `writeup-figure`, `writeup-figrow`, `writeup-note`, `writeup-footer`). Copy an existing write-up as the template for a new one.
