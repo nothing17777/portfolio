@@ -6,6 +6,13 @@
     ['side-privatematch', 'Counts shared customers without sharing lists'],
     ['side-raft', 'Keeps data correct when servers crash'],
   ];
+  const FUN = [
+    ['proj-cnn', 'Doodle, and a robot guesses'],
+    ['oss-meltmap', 'How hot does your school get?'],
+    ['proj-llm', 'Trick a robot with words'],
+    ['proj-fd', 'See through robot eyes'],
+    ['proj-rge', 'Line up two photos'],
+  ];
   const START = 'start';
   let win, tabsEl, panes, address, back, forward, reload, details, external;
   let tabs = [];
@@ -55,9 +62,10 @@
       else page.append(el('p', 'browser-none', `No project is called “${query}”. This browser opens Tim’s projects.`));
       if (hits.length) return page;
     }
-    const best = BEST.filter(([id]) => window.Projects.get(id));
-    add('Best projects', best.map(([id, note]) => tile(window.Projects.get(id), note)));
-    add('More apps to try', all.filter((p) => p.url && !best.some(([id]) => id === p.id)).map((p) => tile(p)));
+    const picked = (group) => group.filter(([id]) => window.Projects.get(id)).map(([id, note]) => tile(window.Projects.get(id), note));
+    add('Best projects', picked(BEST));
+    add('Fun to play with', picked(FUN));
+    add('More apps to try', all.filter((p) => p.url && ![...BEST, ...FUN].some(([id]) => id === p.id)).map((p) => tile(p)));
     const more = el('button', 'about-btn', 'All projects and open source');
     more.type = 'button';
     more.addEventListener('click', () => window.WM.open('sideprojects'));
@@ -74,6 +82,7 @@
     frame.title = project.name;
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox');
     frame.addEventListener('load', () => tab.pane.classList.remove('is-loading'));
+    frame.allow = 'camera; fullscreen'; // Bot School's lens can use the camera, if the visitor agrees
     frame.src = project.url;
     tab.pane.append(frame);
   }

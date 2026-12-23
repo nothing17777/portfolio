@@ -152,7 +152,7 @@
       "cifar-10",
       "academic"
     ],
-    "body": "Built and trained a convolutional neural network from scratch in PyTorch for 10-class image classification, sweeping batch size and epoch count. Best configuration (batch size 16, 20 epochs) reached 65.7% test accuracy versus 55.5% at 5 epochs. At a fixed 5 epochs, the smaller batch size (4) outperformed the larger one (58.1% vs 55.5%), reversing once given enough epochs (65.7% vs 61.2% at 20 epochs)."
+    "body": "Built and trained a convolutional neural network from scratch in PyTorch for 10-class image classification, sweeping batch size and epoch count. Best configuration (batch size 16, 20 epochs) reached 65.7% test accuracy versus 55.5% at 5 epochs. At a fixed 5 epochs, the smaller batch size (4) outperformed the larger one (58.1% vs 55.5%), reversing once given enough epochs (65.7% vs 61.2% at 20 epochs). It is also playable as the Draw room of Bot School, a site of four notebook games: https://nothing17777.github.io/bot-school/#draw"
   },
   {
     "id": "proj-rge",
@@ -165,7 +165,7 @@
       "homography",
       "academic"
     ],
-    "body": "Full correspondence pipeline: SIFT keypoint detection and descriptor matching, a from-scratch RANSAC loop for robust homography estimation, and inverse warping with bilinear interpolation to stitch image pairs into a panorama. Implemented direct linear transform (DLT) homography estimation, then RANSAC to separate true matches from outliers. Also implemented the eight-point algorithm for essential matrix estimation and 3D point reconstruction (2.7% mean reprojection error)."
+    "body": "Full correspondence pipeline: SIFT keypoint detection and descriptor matching, a from-scratch RANSAC loop for robust homography estimation, and inverse warping with bilinear interpolation to stitch image pairs into a panorama. Implemented direct linear transform (DLT) homography estimation, then RANSAC to separate true matches from outliers. Also implemented the eight-point algorithm for essential matrix estimation and 3D point reconstruction (2.7% mean reprojection error). It is also playable as the Stitch room of Bot School, a site of four notebook games: https://nothing17777.github.io/bot-school/#stitch"
   },
   {
     "id": "proj-fd",
@@ -177,7 +177,7 @@
       "harris corners",
       "academic"
     ],
-    "body": "A ground-up image-filtering stack: 2D convolution, Gaussian/median/bilateral filtering, gradient-based edge detection, Laplacian-of-Gaussian blob detection, and Harris corner detection with non-maximum suppression, every operator derived and implemented by hand. Median filtering won on both quantitative error and visual edge preservation compared to average and Gaussian filtering."
+    "body": "A ground-up image-filtering stack: 2D convolution, Gaussian/median/bilateral filtering, gradient-based edge detection, Laplacian-of-Gaussian blob detection, and Harris corner detection with non-maximum suppression, every operator derived and implemented by hand. Median filtering won on both quantitative error and visual edge preservation compared to average and Gaussian filtering. It is also playable as the See room of Bot School, a site of four notebook games: https://nothing17777.github.io/bot-school/#see"
   },
   {
     "id": "proj-llm",
@@ -190,7 +190,7 @@
       "fine-tuning",
       "academic"
     ],
-    "body": "Two-part project on paraphrase detection (PAWS) and math reasoning (GSM8K). Paraphrase detection: a bi-encoder baseline hit 61.8% test accuracy; fine-tuning a DistilBERT cross-encoder pushed that to 81.9%, matched by few-shot prompting a 1.5B instruct model (81.5%) with zero training. Math reasoning: LoRA fine-tuned Qwen2.5-1.5B on 1,000 then 2,000 examples, taking base-model accuracy from 36% to 47% to 49%, training under 0.15% of total parameters. A 'reread the problem first' prompt alone lifted base-model accuracy from 44% to 60%."
+    "body": "Two-part project on paraphrase detection (PAWS) and math reasoning (GSM8K). Paraphrase detection: a bi-encoder baseline hit 61.8% test accuracy; fine-tuning a DistilBERT cross-encoder pushed that to 81.9%, matched by few-shot prompting a 1.5B instruct model (81.5%) with zero training. Math reasoning: LoRA fine-tuned Qwen2.5-1.5B on 1,000 then 2,000 examples, taking base-model accuracy from 36% to 47% to 49%, training under 0.15% of total parameters. A 'reread the problem first' prompt alone lifted base-model accuracy from 44% to 60%. It is also playable as the Read room of Bot School, a site of four notebook games: https://nothing17777.github.io/bot-school/#read"
   },
   {
     "id": "proj-35l",
