@@ -102,8 +102,10 @@ function scoreSection(section, queryWords) {
     const variants = word.endsWith('s') && word.length > 3
       ? [word, word.slice(0, -1)]
       : [word, `${word}s`];
-    if (variants.some((v) => primary.includes(v))) score += 2;
-    else if (variants.some((v) => body.includes(v))) score += 1;
+    // Match from the start of a word, or "Paris" is found inside "comparison".
+    const found = (text) => variants.some((v) => new RegExp(`\\b${v}`).test(text));
+    if (found(primary)) score += 2;
+    else if (found(body)) score += 1;
   }
   return score;
 }
@@ -116,6 +118,9 @@ function retrieveSections(message) {
 
   const top = scored.filter((s) => s.score > 0).slice(0, 8);
   const chosen = top.length > 0 ? top : scored.slice(0, 3);
+  // The overview always goes along, so basics such as his graduation date are never missing.
+  const about = scored.find((s) => s.section.id === 'about');
+  if (about && !chosen.includes(about)) chosen.push(about);
   return { sections: chosen.map((s) => s.section), topScore: scored[0] ? scored[0].score : 0 };
 }
 
@@ -126,7 +131,9 @@ const GREETINGS = new Set(['hi', 'hello', 'hey', 'sup', 'yo', 'howdy', "what's u
 // > 0 just because "code" incidentally appears in the Tools section's
 // "Claude Code" mentions, even though the request has nothing to do with
 // Tim's portfolio.
-const CODE_REQUEST_PATTERN = /\b(write|generate|create|build|make|code)\b.{0,30}\b(code|script|program|app|website|function|calculator|game|algorithm)\b/i;
+// Only orders count: "Did Tim build an app?" is a real question about him.
+const CODE_REQUEST_PATTERN = /^\W*(?:(?:hey|hi|hello|ok|okay|please|now)\W+)*(?:(?:can|could|will|would) you (?:please )?|i (?:want|need) you to |help me (?:to )?|let'?s )?(?:write|generate|create|build|make|code)\b.{0,40}\b(?:code|script|program|app|website|function|calculator|game|algorithm)\b/i;
+const ABOUT_TIM = /\b(?:tim|tim's|zhang|he|him|his|hire|resume|résumé|candidate)\b/i;
 
 // Zero keyword overlap with any profile section almost always means the
 // question has nothing to do with Tim's portfolio (weather, homework help,
@@ -136,7 +143,7 @@ const CODE_REQUEST_PATTERN = /\b(write|generate|create|build|make|code)\b.{0,30}
 // which legitimately score 0 but still deserve a real (if canned) reply.
 function isOffTopic(message, topScore) {
   if (CODE_REQUEST_PATTERN.test(message)) return true;
-  if (topScore > 0) return false;
+  if (topScore > 0 || ABOUT_TIM.test(message)) return false;
   const normalized = message.toLowerCase().trim().replace(/[!.?]+$/, '');
   return !GREETINGS.has(normalized);
 }
