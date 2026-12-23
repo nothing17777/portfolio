@@ -43,7 +43,7 @@
       "stack",
       "tech stack"
     ],
-    "body": "Tim uses Zapier to wire ChatGPT and Claude directly into daily tools: Gmail (drafting, scheduling, auto-replying to email based on trigger conditions) and Google Drive (on-demand document summaries). He makes extensive daily use of Claude Code — custom slash commands, skills, and subagents built into a working development loop, not just chat. Also uses Cursor, Codex, and Antigravity as coding agents/editors.\n\nLanguages: Python, TypeScript, JavaScript, C++, HTML, CSS.\n\nMachine learning & computer vision: PyTorch, NumPy, OpenCV, Hugging Face Transformers, PEFT/LoRA, Cellpose, Jupyter Notebook, Google Colab.\n\nWeb frontend: Next.js, React, Vite, Tailwind CSS, Framer Motion, Leaflet, Angular, Chrome Extensions.\n\nBackend & data: Node.js, Express, Django, FastAPI, SQLite, Cloudflare Workers, Supabase, MySQL, PostgreSQL, pgvector, Sequelize, Redis, Turso, Recharts, Playwright.\n\nDev tools: Git, Docker, GitHub Actions, Railway.\n\nAI agents & LLM tooling: Google Gemini, LangChain, LangGraph, ChromaDB, Ollama, Streamlit, OpenAI Whisper, CrewAI, Serper, OpenFace 3.0."
+    "body": "Tim uses Zapier to wire ChatGPT and Claude directly into daily tools: Gmail (drafting, scheduling, auto-replying to email based on trigger conditions) and Google Drive (on-demand document summaries). He makes extensive daily use of Claude Code — custom slash commands, skills, and subagents built into a working development loop, not just chat. Also uses Cursor, Codex, and Antigravity as coding agents/editors.\n\nLanguages: Python, TypeScript, JavaScript, C++, HTML, CSS.\n\nMachine learning & computer vision: PyTorch, NumPy, OpenCV, Hugging Face Transformers, PEFT/LoRA, Cellpose, Jupyter Notebook, Google Colab.\n\nWeb frontend: Next.js, React, Vite, Tailwind CSS, Framer Motion, Leaflet, Angular, Chrome Extensions.\n\nBackend & data: Node.js, Express, Django, FastAPI, SQLite, Cloudflare Workers, Supabase, MySQL, PostgreSQL, pgvector, Sequelize, Redis, Turso, Recharts, Playwright.\n\nDev tools: Git, Docker, nginx, GitHub Actions, Railway.\n\nAI agents & LLM tooling: Google Gemini, LangChain, LangGraph, ChromaDB, Ollama, Streamlit, OpenAI Whisper, CrewAI, Serper, OpenFace 3.0."
   },
   {
     "id": "coursework",
@@ -207,6 +207,41 @@
       "mysql"
     ],
     "body": "Group final project for COM SCI 35L (Software Construction): a UCLA-specific delivery request service connecting students who need something delivered on campus with peers willing to help. Real-time interactive campus map (Leaflet / React-Leaflet) tracks requests through Open, Accepted, and Completed states. Full-stack build: React + Vite + Tailwind frontend, Node/Express API, MySQL via Sequelize, Redis-backed sessions, JWT access/refresh token auth, photo-upload delivery confirmation, and route calculation via the OpenRouteService API. Designed collaboratively with a full SDLC artifact set (ER diagram, request/state diagrams, sequence diagrams) before implementation."
+  },
+  {
+    "id": "oss-survev",
+    "title": "survev - Open Source Contribution",
+    "tags": [
+      "project",
+      "open source",
+      "contribution",
+      "pull request",
+      "survev",
+      "docker",
+      "nginx",
+      "postgresql",
+      "devops",
+      "game"
+    ],
+    "body": "Tim opened a pull request to survev, an open-source remake of surviv.io, adding Docker Compose support so the client, API server, game server and PostgreSQL start with one command. He crash-tested it and reworked the container networking so matchmaking recovers when the game server dies. The pull request is open and awaiting maintainer review; it is not merged yet. Link: https://github.com/survev/survev/pull/571"
+  },
+  {
+    "id": "oss-meltmap",
+    "title": "Melt Map - School Heat Exposure",
+    "tags": [
+      "project",
+      "open source",
+      "contribution",
+      "pull request",
+      "collaboration",
+      "melt map",
+      "heat map",
+      "javascript",
+      "webgl",
+      "climate",
+      "data visualization"
+    ],
+    "body": "An interactive heat map for kids covering California's 5,842 public elementary schools, where each school is an ice pop that melts with every hot day. Tim built the website on top of the School Heat Exposure research project and contributed it through 6 merged pull requests. Live: https://nothing17777.github.io/melt-map/ Code: https://github.com/nothing17777/melt-map"
   },
   {
     "id": "side-microscope",

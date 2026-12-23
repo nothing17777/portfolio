@@ -250,6 +250,7 @@ Type 'help' to see available commands.</div>
       <div class="tool-badges">
         <div class="tool-badge"><img class="tool-badge-img" src="assets/icons/tech/git.svg" alt=""><span>Git</span></div>
         <div class="tool-badge"><img class="tool-badge-img" src="assets/icons/tech/docker.svg" alt=""><span>Docker</span></div>
+        <div class="tool-badge tool-badge-text"><span>nginx</span></div>
         <div class="tool-badge tool-badge-text"><span>GitHub Actions</span></div>
         <div class="tool-badge tool-badge-text"><span>Railway</span></div>
       </div>
@@ -554,6 +555,16 @@ Type 'help' to see available commands.</div>
     </div>
     <div class="window-content">
       <div class="folder-grid">
+        <div class="folder-group-label">open source</div>
+        <div class="folder-icon" data-app="oss-survev" tabindex="0" role="button">
+          <img src="assets/icons/oss-survev.svg" alt="" draggable="false">
+          <span>survev</span>
+        </div>
+        <div class="folder-icon" data-app="oss-meltmap" tabindex="0" role="button">
+          <img src="assets/icons/oss-meltmap.svg" alt="" draggable="false">
+          <span>Melt Map</span>
+        </div>
+
         <div class="folder-group-label">full-stack &amp; data</div>
         <div class="folder-icon" data-app="side-microscope" tabindex="0" role="button">
           <img src="assets/icons/side-microscope.svg" alt="" draggable="false">
@@ -1117,6 +1128,91 @@ Type 'help' to see available commands.</div>
           <li>Reruns reproduce exactly: temperature 0, fixed seed, and exact-scan vector retrieval
             with tie-breaking <code>ORDER BY</code> instead of an approximate index.</li>
         </ul>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="win-oss-survev" class="mac-window" style="top: 60px; left: 290px; width: 560px; height: 520px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">survev — Open Source</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Open Source · PR in review</span>
+          <span class="tag mono">Docker Compose · nginx · PostgreSQL</span>
+        </div>
+        <h3>survev &mdash; One-Command Self-Hosting</h3>
+        <div class="tech-stack">
+          <span class="tech-badge"><img class="tech-badge-icon" src="assets/icons/tech/docker.svg" alt="">Docker</span>
+          <span class="tech-badge tech-badge-text">nginx</span>
+          <span class="tech-badge tech-badge-text">PostgreSQL</span>
+          <span class="tech-badge"><img class="tech-badge-icon" src="assets/icons/tech/node.svg" alt="">Node</span>
+        </div>
+        <p>
+          survev is an open-source remake of the browser battle royale surviv.io. I picked up a community request for Docker support and opened a pull request that starts the whole game with a single command.
+        </p>
+        <ul class="findings">
+          <li>Runs the client, API server, game server and PostgreSQL together, and applies database migrations before the servers start.</li>
+          <li>Crash-tested the design: in the first version, killing the game server took matchmaking down. Reworking the container networking let it <strong>recover on its own</strong>.</li>
+          <li>Checked by joining a live match in the browser, plus team sockets, data kept across restarts, and rebuilding after a config change.</li>
+          <li>Added a Docker section to the hosting guide. Status: <strong>open, awaiting maintainer review</strong>.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://github.com/survev/survev/pull/571" target="_blank" rel="noopener">Pull request ↗</a>
+          <a href="https://github.com/survev/survev" target="_blank" rel="noopener">Project ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="win-oss-meltmap" class="mac-window" style="top: 60px; left: 310px; width: 560px; height: 520px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">Melt Map</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Collaboration · 6 PRs merged</span>
+          <span class="tag mono">JavaScript · WebGL · Canvas</span>
+        </div>
+        <h3>Melt Map &mdash; School Heat Exposure</h3>
+        <div class="tech-stack">
+          <span class="tech-badge tech-badge-text">JavaScript</span>
+          <span class="tech-badge tech-badge-text">WebGL</span>
+          <span class="tech-badge"><img class="tech-badge-icon" src="assets/icons/tech/python.svg" alt="">Python</span>
+        </div>
+        <a class="project-preview" href="https://nothing17777.github.io/melt-map/" target="_blank" rel="noopener">
+          <img src="assets/previews/preview-melt-map.jpg" alt="Melt Map: California elementary schools shown as ice pops that melt with every hot day" loading="lazy">
+        </a>
+        <p>
+          An interactive heat map for kids, built on the School Heat Exposure research project. Every public elementary school in California is an ice pop, and every hot day melts it a little more.
+        </p>
+        <ul class="findings">
+          <li>Covers <strong>5,842 schools</strong> from 2014&ndash;15 to now, with projections for 2035&ndash;55.</li>
+          <li>Contributed the website to the research repository through <strong>6 merged pull requests</strong>, including one to keep the map smooth on slower computers.</li>
+          <li>The data build stops if the daily temperatures don&rsquo;t reproduce the published hot-day counts.</li>
+          <li>No build step and no dependencies.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://nothing17777.github.io/melt-map/" target="_blank" rel="noopener">Live ↗</a>
+          <a href="https://github.com/nothing17777/melt-map" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://github.com/tylerhoong-rgb/School-Heat-Exposure-/pulls?q=is%3Apr+author%3Anothing17777+is%3Amerged" target="_blank" rel="noopener">Merged PRs ↗</a>
+        </div>
       </article>
 
     </div>
