@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tim Zhang — Software Engineering</title>
-  <meta name="description" content="Tim Zhang — UCLA Computer Science.">
+  <meta name="description" content="Computer science at UCLA, graduating May 2028. Looking for a summer 2027 software engineering internship.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nothing17777-portfolio.vercel.app/">
   <meta property="og:title" content="Tim Zhang — Software Engineering">
-  <meta property="og:description" content="Tim Zhang — UCLA Computer Science.">
+  <meta property="og:description" content="Computer science at UCLA, graduating May 2028. Looking for a summer 2027 software engineering internship.">
   <meta property="og:image" content="https://nothing17777-portfolio.vercel.app/assets/icon-512.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Tim Zhang — Software Engineering">
-  <meta name="twitter:description" content="Tim Zhang — UCLA Computer Science.">
+  <meta name="twitter:description" content="Computer science at UCLA, graduating May 2028. Looking for a summer 2027 software engineering internship.">
   <meta name="twitter:image" content="https://nothing17777-portfolio.vercel.app/assets/icon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -115,18 +115,45 @@ Type 'help' to see available commands.</div>
     <div class="window-content prose-app about-app">
       <p class="about-eyebrow mono"><img class="about-ucla-logo" src="assets/icons/ucla-logo.svg" alt="UCLA" width="40" height="13">com sci · ucla</p>
       <h1 class="about-name">Tim Zhang</h1>
-      <p class="about-role">Software engineer building systems that see, reason, and ship.</p>
+      <p class="about-role">Software engineer. Computer Science at UCLA, graduating May 2028.</p>
       <p>
-        I'm a Computer Science undergraduate at UCLA who uses agentic AI in my daily workflow to
-        build and code cool projects. I enjoy turning ideas into practical software while learning
-        new technologies along the way. Currently looking for a Software Engineering internship.
+        I build fast search, data pipelines and systems that keep working when things break. At
+        Vacation Inn LA I work as a software engineer intern.
+        <strong>Looking for a summer 2027 software engineering internship.</strong>
       </p>
       <div class="about-actions">
         <a class="about-btn about-btn-primary" href="assets/resume.pdf" target="_blank" rel="noopener">Download résumé</a>
         <a class="about-btn" href="https://github.com/nothing17777" target="_blank" rel="noopener">GitHub ↗</a>
         <a class="about-btn" href="https://www.linkedin.com/in/tim-zhang-ucla/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="about-btn" href="mailto:timzhang.email@gmail.com">Email</a>
+        <button type="button" class="about-btn about-projects" data-open="highlights">Best projects</button>
       </div>
+    </div>
+  </div>
+
+  <div id="win-highlights" class="mac-window" style="top: 90px; left: 140px; width: 560px; height: 430px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">Best Projects</div>
+    </div>
+    <div class="window-content prose-app highlights-app">
+      <button type="button" class="highlight" data-open="side-idx">
+        <img src="assets/previews/preview-idx-property-search.jpg" alt="" width="180" height="82">
+        <span><strong>IDX Property Search</strong>Home search over 55,212 listings. Made the slowest search 69&times; faster.</span>
+      </button>
+      <button type="button" class="highlight" data-open="side-adsignal">
+        <img src="assets/previews/preview-ad-signal-lab.jpg" alt="" width="180" height="82">
+        <span><strong>Ad Signal Lab</strong>Measures what ads really caused while hiding who saw them.</span>
+      </button>
+      <button type="button" class="highlight" data-open="side-raft">
+        <img src="assets/previews/preview-raft-kv.jpg" alt="" width="180" height="82">
+        <span><strong>Raft Database</strong>Keeps data correct when servers crash. No failures in 200,000 simulated runs.</span>
+      </button>
+      <button type="button" class="about-btn" data-open="sideprojects">See all projects</button>
     </div>
   </div>
 
@@ -185,6 +212,7 @@ Type 'help' to see available commands.</div>
         <div class="tool-badge"><img class="tool-badge-img" src="assets/icons/tech/typescript.svg" alt=""><span>TypeScript</span></div>
         <div class="tool-badge tool-badge-text"><span>JavaScript</span></div>
         <div class="tool-badge"><img class="tool-badge-img" src="assets/icons/tech/cpp.svg" alt=""><span>C++</span></div>
+        <div class="tool-badge tool-badge-text"><span>Swift</span></div>
         <div class="tool-badge"><img class="tool-badge-img" src="assets/icons/tech/html.svg" alt=""><span>HTML</span></div>
         <div class="tool-badge"><img class="tool-badge-img" src="assets/icons/tech/css.svg" alt=""><span>CSS</span></div>
       </div>
@@ -570,6 +598,22 @@ Type 'help' to see available commands.</div>
         </div>
 
         <div class="folder-group-label">full-stack &amp; data</div>
+        <div class="folder-icon" data-app="side-adsignal" tabindex="0" role="button">
+          <img src="assets/icons/side-adsignal.svg" alt="" draggable="false">
+          <span>Ad Signal Lab</span>
+        </div>
+        <div class="folder-icon" data-app="side-tracking" tabindex="0" role="button">
+          <img src="assets/icons/side-tracking.svg" alt="" draggable="false">
+          <span>Tracking Checker</span>
+        </div>
+        <div class="folder-icon" data-app="side-raft" tabindex="0" role="button">
+          <img src="assets/icons/side-raft.svg" alt="" draggable="false">
+          <span>Raft Database</span>
+        </div>
+        <div class="folder-icon" data-app="side-search" tabindex="0" role="button">
+          <img src="assets/icons/side-search.svg" alt="" draggable="false">
+          <span>Private Search</span>
+        </div>
         <div class="folder-icon" data-app="side-battery" tabindex="0" role="button">
           <img src="assets/icons/side-battery.svg" alt="" draggable="false">
           <span>Battery Monitor</span>
@@ -1269,6 +1313,169 @@ Type 'help' to see available commands.</div>
     </div>
   </div>
 
+  <div id="win-side-adsignal" class="mac-window" style="top: 60px; left: 290px; width: 560px; height: 520px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">Ad Signal Lab</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Side Project &middot; Ads &amp; Privacy</span>
+          <span class="tag mono">TypeScript &middot; Differential privacy</span>
+        </div>
+        <h3>Ad Signal Lab &mdash; Privacy-Safe Ad Measurement</h3>
+        <div class="tech-stack">
+          <span class="tech-badge tech-badge-text">TypeScript</span>
+          <span class="tech-badge tech-badge-text">Node.js</span>
+          <span class="tech-badge tech-badge-text">GitHub Actions</span>
+        </div>
+        <a class="project-preview" href="https://nothing17777.github.io/ad-signal-lab/" target="_blank" rel="noopener"><img src="assets/previews/preview-ad-signal-lab.jpg" alt="Chart comparing purchases credited to each ad campaign with purchases it caused" loading="lazy"></a>
+        <p>
+          Measures how well ads work without exposing the people who saw them. It removes duplicate events, stores only keyed hashes of emails and phone numbers, credits purchases to ads, and adds noise so no one person can be picked out. All data is simulated.
+        </p>
+        <ul class="findings">
+          <li>Over 30 simulated runs, retargeting ads were credited with an average of <strong>2,401</strong> purchases but caused only <strong>305</strong>.</li>
+          <li>Handles <strong>23,353 events per second</strong> in batches of 100, saving each batch to disk before confirming it. Single events are far slower, at 301 per second.</li>
+          <li>Four of five kinds of broken data feed were caught in all 180 test runs; missing identifiers were caught in 174.</li>
+          <li>No confirmed event was lost when a test killed the server under load.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://nothing17777.github.io/ad-signal-lab/" target="_blank" rel="noopener">Live &#8599;</a>
+          <a href="https://github.com/nothing17777/ad-signal-lab" target="_blank" rel="noopener">GitHub &#8599;</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="win-side-tracking" class="mac-window" style="top: 60px; left: 305px; width: 560px; height: 520px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">Tracking Checker</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Side Project &middot; Ads &amp; Privacy</span>
+          <span class="tag mono">TypeScript &middot; Manifest V3</span>
+        </div>
+        <h3>Tracking Checker &mdash; Chrome Extension</h3>
+        <div class="tech-stack">
+          <span class="tech-badge tech-badge-text">TypeScript</span>
+          <span class="tech-badge tech-badge-text">Chrome Extension</span>
+          <span class="tech-badge tech-badge-text">Playwright</span>
+        </div>
+        <a class="project-preview" href="https://nothing17777.github.io/tracking-checker/" target="_blank" rel="noopener"><img src="assets/previews/preview-tracking-checker.jpg" alt="Tracking Checker reporting a purchase that was sent twice" loading="lazy"></a>
+        <p>
+          A Chrome extension that reads the ad tracking a page sends and explains mistakes in plain language, such as a purchase counted twice or an email sent without hashing. Works with TikTok, Meta and Google Analytics formats.
+        </p>
+        <ul class="findings">
+          <li>Seven checks, covering double counting, missing event IDs, exposed personal data and tracking before consent.</li>
+          <li>Reading and checking 100 tracking requests takes about <strong>2&nbsp;ms</strong>.</li>
+          <li>On 52 made-up cases it had not been tuned on, it still missed many: it found 6 of 13 exposed-data problems. It has not been tried on real sites.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://nothing17777.github.io/tracking-checker/" target="_blank" rel="noopener">Live &#8599;</a>
+          <a href="https://github.com/nothing17777/tracking-checker" target="_blank" rel="noopener">GitHub &#8599;</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="win-side-raft" class="mac-window" style="top: 60px; left: 320px; width: 560px; height: 520px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">Raft Database</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Side Project &middot; Distributed systems</span>
+          <span class="tag mono">C++20 &middot; Raft</span>
+        </div>
+        <h3>raft-kv &mdash; Database That Survives Crashes</h3>
+        <div class="tech-stack">
+          <span class="tech-badge tech-badge-text">C++20</span>
+          <span class="tech-badge tech-badge-text">JavaScript</span>
+          <span class="tech-badge tech-badge-text">GitHub Actions</span>
+        </div>
+        <a class="project-preview" href="https://nothing17777.github.io/raft-kv/" target="_blank" rel="noopener"><img src="assets/previews/preview-raft-kv.jpg" alt="Replay of five database servers exchanging messages while one is cut off" loading="lazy"></a>
+        <p>
+          A database that keeps copies on several servers and stays correct when some crash or lose contact. It implements the Raft algorithm from scratch and is tested by a simulator that breaks things on purpose.
+        </p>
+        <ul class="findings">
+          <li><strong>200,000</strong> simulated runs with crashes, lost messages and network splits, with no correctness failures.</li>
+          <li>Caught all six classic Raft mistakes when they were put back in on purpose. The rarest showed up in only 2 of 2,000 runs.</li>
+          <li>After the lead server is killed, writes resume in a median of <strong>358&nbsp;ms</strong> over 10 trials.</li>
+          <li>About 1,720 writes per second with 64 clients, limited by saving every write to disk.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://nothing17777.github.io/raft-kv/" target="_blank" rel="noopener">Live &#8599;</a>
+          <a href="https://github.com/nothing17777/raft-kv" target="_blank" rel="noopener">GitHub &#8599;</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="win-side-search" class="mac-window" style="top: 60px; left: 335px; width: 560px; height: 520px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">Private Search</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Side Project &middot; On-device AI</span>
+          <span class="tag mono">Swift &middot; SwiftUI</span>
+        </div>
+        <h3>Private Search &mdash; Mac App</h3>
+        <div class="tech-stack">
+          <span class="tech-badge tech-badge-text">Swift</span>
+          <span class="tech-badge tech-badge-text">SwiftUI</span>
+          <span class="tech-badge tech-badge-text">SQLite</span>
+        </div>
+        <a class="project-preview" href="https://nothing17777.github.io/private-search/" target="_blank" rel="noopener"><img src="assets/previews/preview-private-search.jpg" alt="Private Search window listing files that match a question by meaning" loading="lazy"></a>
+        <p>
+          A Mac app that finds your documents, PDFs and screenshots by what they mean, not just the words in them. Everything stays on your Mac: the app has no networking code.
+        </p>
+        <ul class="findings">
+          <li>Combined word and meaning search put the right file in the top five for <strong>80%</strong> of 40 test questions, compared with 70% for words alone.</li>
+          <li>Searches 10,000 passages in about <strong>25&nbsp;ms</strong>.</li>
+          <li>Reads text inside scanned PDFs and images using Apple&rsquo;s built-in models.</li>
+          <li>On questions sharing no words with the answer, meaning-only search did better than the combined one.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://nothing17777.github.io/private-search/" target="_blank" rel="noopener">Live &#8599;</a>
+          <a href="https://github.com/nothing17777/private-search" target="_blank" rel="noopener">GitHub &#8599;</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
   <div id="win-side-battery" class="mac-window" style="top: 60px; left: 310px; width: 560px; height: 520px;">
     <div class="window-header">
       <div class="window-controls">
@@ -1337,7 +1544,7 @@ Type 'help' to see available commands.</div>
           A free website kit for small elementary and high schools. Office staff edit plain text and spreadsheet files, and one command builds the whole site in English and Spanish. The demo school is invented.
         </p>
         <ul class="findings">
-          <li>The home page is <strong>31.5&nbsp;kB</strong> and loads in 2.1&nbsp;s on a simulated slow phone connection.</li>
+          <li>The home page is <strong>30.1&nbsp;kB</strong> and loads in 2.1&nbsp;s on a simulated slow phone connection.</li>
           <li>Has news, a calendar, bell schedules with a live countdown, lunch menus, a staff directory and offline support.</li>
           <li>Mistakes in the content files are explained in plain language, with the file and line to fix.</li>
           <li>160 automated tests, including accessibility checks on every page in both languages. The Spanish still needs review by a fluent speaker.</li>

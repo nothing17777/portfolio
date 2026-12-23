@@ -44,7 +44,7 @@
     el.dataset.app = appId;
     el.tabIndex = 0;
     el.setAttribute('role', 'button');
-    const icon = img ? img.getAttribute('src') : '';
+    const icon = img ? img.getAttribute('src') : 'assets/icons/folder-sideprojects.svg';
     const label = span ? span.textContent : (title ? title.textContent : appId);
     el.innerHTML = `<img class="dock-icon-img" src="${icon}" alt="" width="40" height="40" draggable="false"><span>${label}</span>`;
     wireIconInteraction(el);
@@ -490,6 +490,9 @@
       el.dataset.wired = '1';
       wireIconInteraction(el);
     });
+    document.querySelectorAll('[data-open]').forEach((el) => {
+      el.addEventListener('click', () => openWindow(el.dataset.open));
+    });
   }
 
   const MIN_WIN_WIDTH = 320;
@@ -621,31 +624,28 @@
     win.style.top = `${Math.max(top + 16, top + (bottom - top - rect.height) / 2)}px`;
   }
 
-  // First-visit layout: About Me carries the identity/hero content (name,
-  // pitch, résumé/contact), tiled beside the AI assistant so a visitor gets
-  // both "who is this" and "ask me anything" at once, with nothing hidden
-  // behind clicks. Positions are fixed px (matches the rest of this file's
-  // window placements, which assume a desktop-width viewport).
+  // First-visit layout: About Me beside the best projects, so a visitor sees who
+  // this is and what the work looks like without opening a folder. Positions are
+  // fixed px, like the rest of this file's window placements.
   function openDefaultWindows() {
-    // On mobile, windows are full-screen and single-app — skip the
-    // desktop-width tiling and just show the desktop icons/dock.
-    if (isMobile()) return;
+    // On mobile, windows are full-screen, so show only About Me. It links to the projects.
+    if (isMobile()) return openWindow('about');
     const about = getWin('about');
-    const claude = getWin('claude');
+    const highlights = getWin('highlights');
     const gap = 60;
     const iconClearance = 140; // keep clear of the desktop icon column on the left
     const rightMargin = 16;
-    // Center the About Me + AI Assistant pair as a group on the desktop
+    // Center the About Me + Best projects pair as a group on the desktop
     // (Tools and Framework no longer opens by default, so there's no
     // third window to balance against on the right).
     const aboutW = about ? about.getBoundingClientRect().width || 420 : 420;
-    const claudeW = claude ? claude.getBoundingClientRect().width || 620 : 620;
-    const claudeH = claude ? claude.getBoundingClientRect().height || 460 : 460;
-    const sideBySideWidth = aboutW + gap + claudeW;
+    const highlightsW = highlights ? highlights.getBoundingClientRect().width || 620 : 620;
+    const highlightsH = highlights ? highlights.getBoundingClientRect().height || 460 : 460;
+    const sideBySideWidth = aboutW + gap + highlightsW;
     const fitsSideBySide = iconClearance + sideBySideWidth + rightMargin <= window.innerWidth;
     const dock = document.querySelector('.dock');
     const dockTop = dock ? dock.getBoundingClientRect().top : window.innerHeight - 90;
-    const maxClaudeTop = Math.max(70, Math.round(dockTop - 16 - claudeH));
+    const maxHighlightsTop = Math.max(70, Math.round(dockTop - 16 - highlightsH));
 
     if (fitsSideBySide) {
       const startX = Math.max(
@@ -657,15 +657,15 @@
         about.style.left = `${startX}px`;
         openWindow('about');
       }
-      if (claude) {
+      if (highlights) {
         // Left lower than About Me so the gap above it (between the menubar
         // and this window) stays open for the basketball hoop/ball, which
         // centers itself in that gap — see js/basketball.js. Clamped above
-        // the dock so short viewports don't hide the chat input behind it.
-        claude.style.top = `${Math.min(420, maxClaudeTop)}px`;
-        claude.style.left = `${startX + aboutW + gap}px`;
-        openWindow('claude');
-        focusWindow('claude');
+        // the dock so short viewports don't hide it.
+        highlights.style.top = `${Math.min(420, maxHighlightsTop)}px`;
+        highlights.style.left = `${startX + aboutW + gap}px`;
+        openWindow('highlights');
+        focusWindow('highlights');
       }
     } else {
       // Not enough width to tile side by side (narrow desktop/tablet
@@ -684,14 +684,14 @@
         if (aboutH < naturalAboutH) about.style.height = `${Math.round(aboutH)}px`;
         openWindow('about');
       }
-      if (claude) {
-        const claudeTop = Math.round(stackTop + aboutH + gapV);
-        const claudeAvailH = Math.max(minWinH, dockTop - 16 - claudeTop);
-        claude.style.top = `${claudeTop}px`;
-        claude.style.left = `${iconClearance}px`;
-        claude.style.height = `${Math.round(Math.min(claudeH, claudeAvailH))}px`;
-        openWindow('claude');
-        focusWindow('claude');
+      if (highlights) {
+        const highlightsTop = Math.round(stackTop + aboutH + gapV);
+        const highlightsAvailH = Math.max(minWinH, dockTop - 16 - highlightsTop);
+        highlights.style.top = `${highlightsTop}px`;
+        highlights.style.left = `${iconClearance}px`;
+        highlights.style.height = `${Math.round(Math.min(highlightsH, highlightsAvailH))}px`;
+        openWindow('highlights');
+        focusWindow('highlights');
       }
     }
   }
