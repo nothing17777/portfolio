@@ -218,6 +218,9 @@
 .about-app .about-ucla-logo{ display: block; }
 .about-app .about-name{ margin: 0 0 6px; font-family: var(--display); font-size: 1.9rem; line-height: 1.1; }
 .about-app .about-role{ margin: 0 0 12px; color: var(--ink-soft); font-weight: 500; }
+.about-app .about-jobs{ list-style: none; margin: 10px 0 0; padding: 0; font-size: 0.88rem; line-height: 1.4; }
+.about-app .about-jobs li{ display: grid; grid-template-columns: 116px 1fr; gap: 10px; margin: 0; padding: 7px 0; border-top: 1px solid var(--hairline); color: var(--ink-soft); }
+.about-jobs strong{ color: var(--ink); }
 .about-actions{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .about-btn{
   display: inline-flex; align-items: center; gap: 4px;

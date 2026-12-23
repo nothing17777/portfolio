@@ -78,9 +78,6 @@ body{
 .menubar-item{ color: var(--ink-soft); cursor: default; font-weight: 500; }
 .menubar-clock{ color: var(--ink-soft); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.01em; }
 
-.menubar-simple{ margin-right: 14px; color: inherit; white-space: nowrap; }
-@media (max-width: 600px){ .menubar-simple{ margin-right: 0; } .menubar-simple + .menubar-clock{ display: none; } }
-
 /* Cat wallpaper */
 #cat-wallpaper{
   position: fixed;

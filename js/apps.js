@@ -168,7 +168,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     initTerminal();
     initClaudeChat();
-    // The front page links here to show every project.
+    // The write-ups link back here to show every project.
     if (window.location.hash === '#projects') setTimeout(() => window.WM.open('sideprojects'), 0);
   });
 })();
