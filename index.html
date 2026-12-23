@@ -556,6 +556,10 @@ Type 'help' to see available commands.</div>
     <div class="window-content">
       <div class="folder-grid">
         <div class="folder-group-label">open source</div>
+        <div class="folder-icon" data-app="oss-feast" tabindex="0" role="button">
+          <img src="assets/icons/oss-feast.svg" alt="" draggable="false">
+          <span>Feast</span>
+        </div>
         <div class="folder-icon" data-app="oss-survev" tabindex="0" role="button">
           <img src="assets/icons/oss-survev.svg" alt="" draggable="false">
           <span>survev</span>
@@ -1128,6 +1132,45 @@ Type 'help' to see available commands.</div>
           <li>Reruns reproduce exactly: temperature 0, fixed seed, and exact-scan vector retrieval
             with tie-breaking <code>ORDER BY</code> instead of an approximate index.</li>
         </ul>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="win-oss-feast" class="mac-window" style="top: 60px; left: 270px; width: 560px; height: 520px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">Feast — Open Source</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Open Source · PR in review</span>
+          <span class="tag mono">Python · AI search · pytest</span>
+        </div>
+        <h3>Feast &mdash; Lost Text in AI Search</h3>
+        <div class="tech-stack">
+          <span class="tech-badge"><img class="tech-badge-icon" src="assets/icons/tech/python.svg" alt="">Python</span>
+          <span class="tech-badge tech-badge-text">pytest</span>
+        </div>
+        <p>
+          Feast is an open-source feature store for machine learning. I found and fixed a bug in its default text chunker: parts of a document could be dropped before they were stored, so AI search could never find them.
+        </p>
+        <ul class="findings">
+          <li>On a 400-word sample with long words, lost text went from <strong>257 words to 0</strong>.</li>
+          <li>Chunks were cut at 500 characters, but the next one still started a fixed number of words later. Now it starts from where the last one ended.</li>
+          <li>Checked on 20,554 random documents: no text lost to the limit, and unchanged output where the limit doesn&rsquo;t apply.</li>
+          <li>Added four tests that fail on the old code. Status: <strong>open, awaiting maintainer review</strong>.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://github.com/feast-dev/feast/pull/7440" target="_blank" rel="noopener">Pull request ↗</a>
+          <a href="https://github.com/feast-dev/feast" target="_blank" rel="noopener">Project ↗</a>
+        </div>
       </article>
 
     </div>

@@ -209,6 +209,24 @@
     "body": "Group final project for COM SCI 35L (Software Construction): a UCLA-specific delivery request service connecting students who need something delivered on campus with peers willing to help. Real-time interactive campus map (Leaflet / React-Leaflet) tracks requests through Open, Accepted, and Completed states. Full-stack build: React + Vite + Tailwind frontend, Node/Express API, MySQL via Sequelize, Redis-backed sessions, JWT access/refresh token auth, photo-upload delivery confirmation, and route calculation via the OpenRouteService API. Designed collaboratively with a full SDLC artifact set (ER diagram, request/state diagrams, sequence diagrams) before implementation."
   },
   {
+    "id": "oss-feast",
+    "title": "Feast - Open Source Contribution",
+    "tags": [
+      "project",
+      "open source",
+      "contribution",
+      "pull request",
+      "feast",
+      "python",
+      "ai",
+      "rag",
+      "embeddings",
+      "machine learning",
+      "feature store"
+    ],
+    "body": "Tim opened a pull request to Feast, an open-source feature store for machine learning, fixing its default text chunker. Chunks were cut at 500 characters but the next chunk started a fixed number of words later, so text in between was never stored and AI search could not find it. On a 400-word sample with long words, lost text went from 257 words to 0. The pull request is open and awaiting maintainer review; it is not merged yet. Link: https://github.com/feast-dev/feast/pull/7440"
+  },
+  {
     "id": "oss-survev",
     "title": "survev - Open Source Contribution",
     "tags": [
