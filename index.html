@@ -584,6 +584,18 @@ Type 'help' to see available commands.</div>
     <div class="window-content">
       <div class="folder-grid">
         <div class="folder-group-label">open source</div>
+        <div class="folder-icon" data-app="oss-prebid" tabindex="0" role="button">
+          <img src="assets/icons/oss-prebid.svg" alt="" draggable="false">
+          <span>Prebid.js</span>
+        </div>
+        <div class="folder-icon" data-app="oss-pdfjs" tabindex="0" role="button">
+          <img src="assets/icons/oss-pdfjs.svg" alt="" draggable="false">
+          <span>PDF.js</span>
+        </div>
+        <div class="folder-icon" data-app="oss-submitty" tabindex="0" role="button">
+          <img src="assets/icons/oss-submitty.svg" alt="" draggable="false">
+          <span>Submitty</span>
+        </div>
         <div class="folder-icon" data-app="oss-feast" tabindex="0" role="button">
           <img src="assets/icons/oss-feast.svg" alt="" draggable="false">
           <span>Feast</span>
@@ -1188,6 +1200,121 @@ Type 'help' to see available commands.</div>
           <li>Reruns reproduce exactly: temperature 0, fixed seed, and exact-scan vector retrieval
             with tie-breaking <code>ORDER BY</code> instead of an approximate index.</li>
         </ul>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="win-oss-prebid" class="mac-window" style="top: 60px; left: 280px; width: 560px; height: 440px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">Prebid.js &mdash; Open Source</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Open Source &middot; PR in review</span>
+          <span class="tag mono">TypeScript &middot; Online ads</span>
+        </div>
+        <h3>Prebid.js &mdash; Wrong Winner in Ad Auctions</h3>
+        <div class="tech-stack">
+          <span class="tech-badge tech-badge-text">TypeScript</span>
+          <span class="tech-badge tech-badge-text">Vitest</span>
+        </div>
+        <p>
+          Prebid.js is open-source software that websites use to run ad auctions. Rounded exchange rates could change the price of a bid enough for the wrong ad to win. This pull request stops the rounding.
+        </p>
+        <ul class="findings">
+          <li>With recent exchange rates, a bid of 40,000 Indonesian rupiah was valued at $4 instead of <strong>$2.17</strong>, enough to beat a $3 bid.</li>
+          <li>Added two tests that fail on the old code. The project&rsquo;s other 33,000 tests still pass.</li>
+          <li>Made with Claude Code, which is credited in the pull request. Status: <strong>open, awaiting maintainer review</strong>.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://github.com/prebid/Prebid.js/pull/16647" target="_blank" rel="noopener">Pull request &#8599;</a>
+          <a href="https://github.com/prebid/Prebid.js" target="_blank" rel="noopener">Project &#8599;</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="win-oss-pdfjs" class="mac-window" style="top: 60px; left: 295px; width: 560px; height: 440px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">PDF.js &mdash; Open Source</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Open Source &middot; PR in review</span>
+          <span class="tag mono">JavaScript &middot; Mozilla</span>
+        </div>
+        <h3>PDF.js &mdash; Zero Shown as Negative</h3>
+        <div class="tech-stack">
+          <span class="tech-badge tech-badge-text">JavaScript</span>
+          <span class="tech-badge tech-badge-text">Jasmine</span>
+        </div>
+        <p>
+          PDF.js is the PDF viewer built into Firefox. In number fields that show negative amounts in red, a plain zero turned red too. This pull request keeps red for negative numbers only.
+        </p>
+        <ul class="findings">
+          <li>Reproduced on Mozilla&rsquo;s own demo and <a href="https://github.com/mozilla/pdf.js/issues/22826" target="_blank" rel="noopener">reported it</a> with a sample PDF.</li>
+          <li>Added a test for negative, zero and positive amounts that fails on the old code.</li>
+          <li>Made with Claude Code, which is credited in the pull request. Status: <strong>open, awaiting maintainer review</strong>.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://github.com/mozilla/pdf.js/pull/22827" target="_blank" rel="noopener">Pull request &#8599;</a>
+          <a href="https://github.com/mozilla/pdf.js" target="_blank" rel="noopener">Project &#8599;</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="win-oss-submitty" class="mac-window" style="top: 60px; left: 310px; width: 560px; height: 440px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">Submitty &mdash; Open Source</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Open Source &middot; PR in review</span>
+          <span class="tag mono">Python &middot; Education</span>
+        </div>
+        <h3>Submitty &mdash; One Change, Every Course</h3>
+        <div class="tech-stack">
+          <span class="tech-badge tech-badge-text">Python</span>
+          <span class="tech-badge tech-badge-text">SQLAlchemy</span>
+          <span class="tech-badge tech-badge-text">PostgreSQL</span>
+        </div>
+        <p>
+          Submitty is open-source homework and grading software from Rensselaer Polytechnic Institute. Changing a student&rsquo;s section in one course overwrote it in all of their courses. This pull request limits the change to that course.
+        </p>
+        <ul class="findings">
+          <li>Checked against a PostgreSQL database with a student in three courses: only the chosen course changes now.</li>
+          <li>Added two tests that fail on the old code.</li>
+          <li>Made with Claude Code, which is credited in the pull request. Status: <strong>open, awaiting maintainer review</strong>.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://github.com/Submitty/Submitty/pull/13876" target="_blank" rel="noopener">Pull request &#8599;</a>
+          <a href="https://github.com/Submitty/Submitty" target="_blank" rel="noopener">Project &#8599;</a>
+        </div>
       </article>
 
     </div>

@@ -209,6 +209,53 @@
     "body": "Group final project for COM SCI 35L (Software Construction): a UCLA-specific delivery request service connecting students who need something delivered on campus with peers willing to help. Real-time interactive campus map (Leaflet / React-Leaflet) tracks requests through Open, Accepted, and Completed states. Full-stack build: React + Vite + Tailwind frontend, Node/Express API, MySQL via Sequelize, Redis-backed sessions, JWT access/refresh token auth, photo-upload delivery confirmation, and route calculation via the OpenRouteService API. Designed collaboratively with a full SDLC artifact set (ER diagram, request/state diagrams, sequence diagrams) before implementation."
   },
   {
+    "id": "oss-prebid",
+    "title": "Prebid.js - Open Source Contribution",
+    "tags": [
+      "project",
+      "open source",
+      "contribution",
+      "pull request",
+      "ads",
+      "advertising",
+      "currency",
+      "typescript",
+      "tiktok"
+    ],
+    "body": "Prebid.js is open-source software that websites use to run ad auctions. Rounded exchange rates could change the price of a bid enough for the wrong ad to win. This pull request stops the rounding. With recent exchange rates, a bid of 40,000 Indonesian rupiah was valued at $4 instead of $2.17, enough to beat a $3 bid. Added two tests that fail on the old code. The project's other 33,000 tests still pass. Made with Claude Code, which is credited in the pull request. Status: open, awaiting maintainer review. It is not merged yet. Link: https://github.com/prebid/Prebid.js/pull/16647"
+  },
+  {
+    "id": "oss-pdfjs",
+    "title": "PDF.js - Open Source Contribution",
+    "tags": [
+      "project",
+      "open source",
+      "contribution",
+      "pull request",
+      "mozilla",
+      "firefox",
+      "pdf",
+      "javascript"
+    ],
+    "body": "PDF.js is the PDF viewer built into Firefox. In number fields that show negative amounts in red, a plain zero turned red too. This pull request keeps red for negative numbers only. Reproduced on Mozilla's own demo and reported it with a sample PDF. Added a test for negative, zero and positive amounts that fails on the old code. Made with Claude Code, which is credited in the pull request. Status: open, awaiting maintainer review. It is not merged yet. Link: https://github.com/mozilla/pdf.js/pull/22827"
+  },
+  {
+    "id": "oss-submitty",
+    "title": "Submitty - Open Source Contribution",
+    "tags": [
+      "project",
+      "open source",
+      "contribution",
+      "pull request",
+      "education",
+      "school",
+      "college",
+      "python",
+      "database"
+    ],
+    "body": "Submitty is open-source homework and grading software from Rensselaer Polytechnic Institute. Changing a student's section in one course overwrote it in all of their courses. This pull request limits the change to that course. Checked against a PostgreSQL database with a student in three courses: only the chosen course changes now. Added two tests that fail on the old code. Made with Claude Code, which is credited in the pull request. Status: open, awaiting maintainer review. It is not merged yet. Link: https://github.com/Submitty/Submitty/pull/13876"
+  },
+  {
     "id": "oss-feast",
     "title": "Feast - Open Source Contribution",
     "tags": [
