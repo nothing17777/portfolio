@@ -17,7 +17,7 @@ Deployed via Vercel's GitHub integration (auto-deploy on push to `main`). `OPENR
 `index.html` is the Mac desktop, styled by `css/os.css` and `css/apps.css` and run by `js/`. A plain one-page version was tried on 2026-12-22 and Tim rejected it: keep the desktop. `index.html#projects` opens the Projects window. `assets/share.png` is the link preview image.
 
 - `js/projects.js` reads the Projects folder and info windows into one list. A project whose info window has a "Live" link runs as an app: every icon for it opens the site in the Browser. No list to maintain; add the folder icon and the info window. The site must allow being framed.
-- `js/browser.js` is the Browser window (tabs, history, start page). `BEST` and `FUN` at the top pick the featured projects. The four computer vision and language notebooks (`proj-cnn`, `proj-fd`, `proj-rge`, `proj-llm`) open as rooms of Bot School, a separate repo (`../bot-school`). Melt Map and Bot School are the standard Tim wants for playful sites.
+- `js/browser.js` is the Browser window (tabs, history, start page). `BEST` and `TRY` at the top pick the featured projects. The four computer vision and language notebooks (`proj-cnn`, `proj-fd`, `proj-rge`, `proj-llm`) open as demos in Live Notebooks, a separate repo (`../live-notebooks`). A cartoon robot version (Bot School) was rejected on 2026-12-22: Tim wants these professional and impressive to recruiters, and fun through what you can do.
 - `js/mac.js` is the menu bar, Launchpad, search (Cmd+K) and the Projects sidebar. `css/mac.css` loads last and holds the Mac look.
 - In `js/window-manager.js`, `WM.launch(id)` is what an icon click does and `WM.open(id)` always opens the window itself.
 
