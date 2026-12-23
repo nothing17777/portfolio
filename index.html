@@ -606,6 +606,10 @@ Type 'help' to see available commands.</div>
           <img src="assets/icons/side-tracking.svg" alt="" draggable="false">
           <span>Tracking Checker</span>
         </div>
+        <div class="folder-icon" data-app="side-privatematch" tabindex="0" role="button">
+          <img src="assets/icons/side-privatematch.svg" alt="" draggable="false">
+          <span>Private Match</span>
+        </div>
         <div class="folder-icon" data-app="side-raft" tabindex="0" role="button">
           <img src="assets/icons/side-raft.svg" alt="" draggable="false">
           <span>Raft Database</span>
@@ -1470,6 +1474,47 @@ Type 'help' to see available commands.</div>
         <div class="project-links">
           <a href="https://nothing17777.github.io/private-search/" target="_blank" rel="noopener">Live &#8599;</a>
           <a href="https://github.com/nothing17777/private-search" target="_blank" rel="noopener">GitHub &#8599;</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="win-side-privatematch" class="mac-window" style="top: 60px; left: 290px; width: 560px; height: 520px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">Private Match</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Side Project &middot; Ads &amp; Privacy</span>
+          <span class="tag mono">C++20 &middot; Cryptography</span>
+        </div>
+        <h3>Private Match &mdash; Compare Customers Without Sharing Lists</h3>
+        <div class="tech-stack">
+          <span class="tech-badge tech-badge-text">C++20</span>
+          <span class="tech-badge tech-badge-text">libsodium</span>
+          <span class="tech-badge tech-badge-text">GitHub Actions</span>
+        </div>
+        <a class="project-preview" href="https://nothing17777.github.io/private-match/" target="_blank" rel="noopener"><img src="assets/previews/preview-private-match.jpg" alt="Step-by-step view of what the ad platform and the store can each see" loading="lazy"></a>
+        <p>
+          Lets a store and an ad platform learn how many customers they share, and what those customers spent, without showing each other their lists. It follows a published 2020 research protocol. For learning only: it has had no security review.
+        </p>
+        <ul class="findings">
+          <li>Compares two lists of <strong>100,000</strong> customers in 1.7&nbsp;seconds for the count, or 3.9 with total spending, using 18 threads.</li>
+          <li>Shows why sharing hashed emails is not enough: 8,000 of 10,000 made-up emails were guessed back in <strong>0.34&nbsp;seconds</strong>.</li>
+          <li>Optional noise makes it harder to work out whether one person is on the list, and the project measures how well that holds up.</li>
+          <li>376,000 deliberately broken messages caused no crashes.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://nothing17777.github.io/private-match/" target="_blank" rel="noopener">Live &#8599;</a>
+          <a href="https://github.com/nothing17777/private-match" target="_blank" rel="noopener">GitHub &#8599;</a>
         </div>
       </article>
 

@@ -332,6 +332,23 @@
     "body": "A Mac app that finds your documents, PDFs and screenshots by what they mean, not just the words in them. Everything stays on your Mac: the app has no networking code. Combined word and meaning search put the right file in the top five for 80% of 40 test questions, compared with 70% for words alone. Searches 10,000 passages in about 25 ms. Reads text inside scanned PDFs and images using Apple's built-in models. On questions sharing no words with the answer, meaning-only search did better than the combined one. Live: https://nothing17777.github.io/private-search/ Code: https://github.com/nothing17777/private-search"
   },
   {
+    "id": "side-privatematch",
+    "title": "Private Match",
+    "tags": [
+      "project",
+      "c++",
+      "privacy",
+      "private set intersection",
+      "cryptography",
+      "ads",
+      "measurement",
+      "differential privacy",
+      "libsodium",
+      "tiktok"
+    ],
+    "body": "Lets a store and an ad platform learn how many customers they share, and what those customers spent, without showing each other their lists. It follows a published 2020 research protocol. For learning only: it has had no security review. Compares two lists of 100,000 customers in 1.7 seconds for the count, or 3.9 with total spending, using 18 threads. Shows why sharing hashed emails is not enough: 8,000 of 10,000 made-up emails were guessed back in 0.34 seconds. Optional noise makes it harder to work out whether one person is on the list, and the project measures how well that holds up. 376,000 deliberately broken messages caused no crashes. Live: https://nothing17777.github.io/private-match/ Code: https://github.com/nothing17777/private-match"
+  },
+  {
     "id": "side-battery",
     "title": "Battery Monitor - Electric Vehicle Pack Simulation",
     "tags": [
