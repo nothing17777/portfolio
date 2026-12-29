@@ -76,7 +76,7 @@
       "current",
       "vacation inn"
     ],
-    "body": "Tim's current role: building internal software for a property management company. Project details are private to the company."
+    "body": "Tim's current role, at a property management company. He builds and maintains automation that emails property owners about new reservations, using GitHub Actions jobs, Slack alerts and a web dashboard. He designed the pipeline with read-only access to booking data, so it cannot change live reservations."
   },
   {
     "id": "experience-idx",
@@ -90,7 +90,7 @@
       "react",
       "mysql"
     ],
-    "body": "Remote. Built a property search app over a self-directed 12-week project, collaborating in weekly team check-ins and presenting the final build individually. See the IDX Property Search project for technical details."
+    "body": "Built a property search app over a self-directed 12-week project, collaborating in weekly team check-ins and presenting the final build individually. See the IDX Property Search project for technical details."
   },
   {
     "id": "experience-ipmd",
