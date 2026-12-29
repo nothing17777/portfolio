@@ -17,7 +17,7 @@
       "summer 2027",
       "ucla"
     ],
-    "body": "Tim Zhang is a software engineer and Computer Science undergraduate at UCLA, graduating May 2028. He is looking for a summer 2027 software engineering internship. He is now a software engineer intern at Vacation Inn LA. At IDX Exchange he made the slowest home search 69 times faster, and at IPMD he built AI search for a mobile app. In open source he has 6 merged pull requests and 5 in review. Good projects to try live in the browser: Ad Signal Lab (an ad budget game), Private Match (match two customer lists, then attack them), Raft Database (crash servers and try to lose data), Live Notebooks (computer vision and AI demos) and IDX Property Search. He uses AI coding agents in his daily work."
+    "body": "Tim Zhang is a software engineer and Computer Science undergraduate at UCLA, graduating May 2028. He is looking for a summer 2027 software engineering internship. He is now a software engineer intern at Vacation Inn LA. At IDX Exchange he made the slowest home search 69 times faster, and at IPMD he built AI search for a mobile app. In open source he has 8 merged pull requests and 6 in review. Good projects to try live in the browser: Ad Signal Lab (an ad budget game), Private Match (match two customer lists, then attack them), Raft Database (crash servers and try to lose data), Live Notebooks (computer vision and AI demos) and IDX Property Search. He uses AI coding agents in his daily work."
   },
   {
     "id": "contact",
@@ -218,6 +218,37 @@
     "body": "Group final project for COM SCI 35L (Software Construction): a UCLA-specific delivery request service connecting students who need something delivered on campus with peers willing to help. Real-time interactive campus map (Leaflet / React-Leaflet) tracks requests through Open, Accepted, and Completed states. Full-stack build: React + Vite + Tailwind frontend, Node/Express API, MySQL via Sequelize, Redis-backed sessions, JWT access/refresh token auth, photo-upload delivery confirmation, and route calculation via the OpenRouteService API. Designed collaboratively with a full SDLC artifact set (ER diagram, request/state diagrams, sequence diagrams) before implementation."
   },
   {
+    "id": "oss-lynx",
+    "title": "Lynx - Open Source Contribution",
+    "tags": [
+      "project",
+      "open source",
+      "contribution",
+      "pull request",
+      "lynx",
+      "tiktok",
+      "bytedance",
+      "mobile",
+      "typescript"
+    ],
+    "body": "Lynx is the open-source framework from TikTok's parent company, ByteDance, for building mobile and web apps from one codebase. Tim opened two pull requests that fix bugs developers had reported. One stops a bundle that holds only data from throwing an error each time it loads on the web; the web engine's 634 tests pass. The other makes the test tools clear old styles as a real phone does, so tests no longer show a visible element as hidden. Both add tests that fail on the old code. Made with Claude Code, which is credited in the pull requests. Status: both open, awaiting maintainer review. They are not merged yet. Links: https://github.com/lynx-family/lynx-stack/pull/4718 https://github.com/lynx-family/lynx-stack/pull/4719"
+  },
+  {
+    "id": "oss-echarts",
+    "title": "Apache ECharts - Open Source Contribution",
+    "tags": [
+      "project",
+      "open source",
+      "contribution",
+      "pull request",
+      "echarts",
+      "apache",
+      "charts",
+      "typescript"
+    ],
+    "body": "Apache ECharts is a widely used open-source charting library. On a 12-hour clock it showed half past midnight as 00:30 AM. Tim's pull request makes it show 12:30 AM and adds a test that fails on the old code. Made with Claude Code, which is credited in the pull request. Status: open, awaiting maintainer review. It is not merged yet. Link: https://github.com/apache/echarts/pull/22119"
+  },
+  {
     "id": "oss-prebid",
     "title": "Prebid.js - Open Source Contribution",
     "tags": [
@@ -231,7 +262,7 @@
       "typescript",
       "tiktok"
     ],
-    "body": "Prebid.js is open-source software that websites use to run ad auctions. Rounded exchange rates could change the price of a bid enough for the wrong ad to win. This pull request stops the rounding. With recent exchange rates, a bid of 40,000 Indonesian rupiah was valued at $4 instead of $2.17, enough to beat a $3 bid. Added two tests that fail on the old code. The project's other 33,000 tests still pass. Made with Claude Code, which is credited in the pull request. Status: open, awaiting maintainer review. It is not merged yet. Link: https://github.com/prebid/Prebid.js/pull/16647"
+    "body": "Prebid.js is open-source software that websites use to run ad auctions. Rounded exchange rates could change the price of a bid enough for the wrong ad to win. This pull request stops the rounding. With recent exchange rates, a bid of 40,000 Indonesian rupiah was valued at $4 instead of $2.17, enough to beat a $3 bid. Added two tests that fail on the old code. The project's other 33,000 tests still pass. Made with Claude Code, which is credited in the pull request. Status: merged in December 2026. Link: https://github.com/prebid/Prebid.js/pull/16647"
   },
   {
     "id": "oss-pdfjs",
@@ -280,7 +311,7 @@
       "machine learning",
       "feature store"
     ],
-    "body": "Tim opened a pull request to Feast, an open-source feature store for machine learning, fixing its default text chunker. Chunks were cut at 500 characters but the next chunk started a fixed number of words later, so text in between was never stored and AI search could not find it. On a 400-word sample with long words, lost text went from 257 words to 0. The pull request is open and awaiting maintainer review; it is not merged yet. Link: https://github.com/feast-dev/feast/pull/7440"
+    "body": "Tim opened a pull request to Feast, an open-source feature store for machine learning, fixing its default text chunker. Chunks were cut at 500 characters but the next chunk started a fixed number of words later, so text in between was never stored and AI search could not find it. On a 400-word sample with long words, lost text went from 257 words to 0. The pull request was merged in December 2026. Link: https://github.com/feast-dev/feast/pull/7440"
   },
   {
     "id": "oss-survev",
@@ -316,6 +347,23 @@
       "data visualization"
     ],
     "body": "An interactive heat map for kids covering California's 5,842 public elementary schools, where each school is an ice pop that melts with every hot day. Tim built the website on top of the School Heat Exposure research project and contributed it through 6 merged pull requests. Live: https://nothing17777.github.io/melt-map/ Code: https://github.com/nothing17777/melt-map"
+  },
+  {
+    "id": "side-swipeahead",
+    "title": "Swipe Ahead",
+    "tags": [
+      "project",
+      "video",
+      "streaming",
+      "feed",
+      "preloading",
+      "tiktok",
+      "javascript",
+      "simulation",
+      "performance",
+      "live demo"
+    ],
+    "body": "Decides which second of which short video a feed should download next, using how likely the viewer is to swipe. The live page shows two phones on the same connection, and one swipe moves both, so you can see which one waits. On simulated mobile data 94% of videos started instantly, against 85% and 89% for two fixed recipes, measured on 200 sessions kept out of tuning. On Wi-Fi it threw away 17% of the data, against 20% and 31%. On a poor train connection it throws away 25%, more than either recipe. Viewers and networks are simulated, not taken from a real app. JavaScript with no dependencies, 11 tests. Live: https://nothing17777.github.io/swipe-ahead/ Code: https://github.com/nothing17777/swipe-ahead"
   },
   {
     "id": "side-adsignal",

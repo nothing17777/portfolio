@@ -123,7 +123,7 @@ Type 'help' to see available commands.</div>
         <li><strong>Vacation Inn LA</strong> Software engineer intern, now</li>
         <li><strong>IDX Exchange</strong> Made a home search 69&times; faster</li>
         <li><strong>IPMD</strong> Built AI search for a mobile app</li>
-        <li><strong>Open source</strong> 6 merged, 5 in review</li>
+        <li><strong>Open source</strong> 8 merged, 6 in review</li>
       </ul>
       <div class="about-actions">
         <a class="about-btn about-btn-primary" href="assets/resume.pdf" target="_blank" rel="noopener">Download résumé</a>
@@ -593,9 +593,17 @@ Type 'help' to see available commands.</div>
     <div class="window-content">
       <div class="folder-grid">
         <div class="folder-group-label">open source</div>
+        <div class="folder-icon" data-app="oss-lynx" tabindex="0" role="button">
+          <img src="assets/icons/oss-lynx.svg" alt="" draggable="false">
+          <span>Lynx</span>
+        </div>
         <div class="folder-icon" data-app="oss-prebid" tabindex="0" role="button">
           <img src="assets/icons/oss-prebid.svg" alt="" draggable="false">
           <span>Prebid.js</span>
+        </div>
+        <div class="folder-icon" data-app="oss-echarts" tabindex="0" role="button">
+          <img src="assets/icons/oss-echarts.svg" alt="" draggable="false">
+          <span>Apache ECharts</span>
         </div>
         <div class="folder-icon" data-app="oss-pdfjs" tabindex="0" role="button">
           <img src="assets/icons/oss-pdfjs.svg" alt="" draggable="false">
@@ -636,6 +644,10 @@ Type 'help' to see available commands.</div>
           <span>Language Models</span>
         </div>
         <div class="folder-group-label">full-stack &amp; data</div>
+        <div class="folder-icon" data-app="side-swipeahead" tabindex="0" role="button">
+          <img src="assets/icons/side-swipeahead.svg" alt="" draggable="false">
+          <span>Swipe Ahead</span>
+        </div>
         <div class="folder-icon" data-app="side-adsignal" tabindex="0" role="button">
           <img src="assets/icons/side-adsignal.svg" alt="" draggable="false">
           <span>Ad Signal Lab</span>
@@ -1231,6 +1243,84 @@ Type 'help' to see available commands.</div>
     </div>
   </div>
 
+  <div id="win-oss-lynx" class="mac-window" style="top: 60px; left: 275px; width: 560px; height: 520px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">Lynx &mdash; Open Source</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Open Source &middot; 2 PRs in review</span>
+          <span class="tag mono">TypeScript &middot; Mobile and web apps</span>
+        </div>
+        <h3>Lynx &mdash; Two Fixes in TikTok&rsquo;s App Framework</h3>
+        <div class="tech-stack">
+          <span class="tech-badge tech-badge-text">TypeScript</span>
+          <span class="tech-badge tech-badge-text">Rstest</span>
+          <span class="tech-badge tech-badge-text">Vitest</span>
+        </div>
+        <p>
+          Lynx is the open-source framework from TikTok&rsquo;s parent company, ByteDance, for building mobile and web apps from one codebase. I fixed two bugs that developers had reported.
+        </p>
+        <ul class="findings">
+          <li>A bundle that holds only data threw an error each time it loaded on the web. Now it loads cleanly. The web engine&rsquo;s <strong>634 tests</strong> pass.</li>
+          <li>Tests could show an element as hidden when it was visible on a real phone, because old styles were never cleared. The test tools now match the phone.</li>
+          <li>Added tests that fail on the old code for both fixes. Made with Claude Code, which is credited in the pull requests. Status: <strong>open, awaiting maintainer review</strong>.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://github.com/lynx-family/lynx-stack/pull/4718" target="_blank" rel="noopener">Web fix &#8599;</a>
+          <a href="https://github.com/lynx-family/lynx-stack/pull/4719" target="_blank" rel="noopener">Test tools fix &#8599;</a>
+          <a href="https://github.com/lynx-family/lynx-stack" target="_blank" rel="noopener">Project &#8599;</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="win-oss-echarts" class="mac-window" style="top: 60px; left: 285px; width: 560px; height: 520px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">Apache ECharts &mdash; Open Source</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Open Source &middot; PR in review</span>
+          <span class="tag mono">TypeScript &middot; Charts</span>
+        </div>
+        <h3>Apache ECharts &mdash; Midnight Shown as 00 AM</h3>
+        <div class="tech-stack">
+          <span class="tech-badge tech-badge-text">TypeScript</span>
+          <span class="tech-badge tech-badge-text">Jest</span>
+        </div>
+        <p>
+          Apache ECharts is a widely used open-source charting library. On a 12-hour clock it showed half past midnight as 00:30 AM. I found the bug while reading the code and fixed it, so it now shows 12:30 AM.
+        </p>
+        <ul class="findings">
+          <li>The cause was one line: in JavaScript, the remainder of a negative number is negative, so midnight came out as 0 instead of 12.</li>
+          <li>Added a test for midnight, noon and the hours around them that fails on the old code. All other hours are unchanged.</li>
+          <li>Made with Claude Code, which is credited in the pull request. Status: <strong>open, awaiting maintainer review</strong>.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://github.com/apache/echarts/pull/22119" target="_blank" rel="noopener">Pull request &#8599;</a>
+          <a href="https://github.com/apache/echarts" target="_blank" rel="noopener">Project &#8599;</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
   <div id="win-oss-prebid" class="mac-window" style="top: 60px; left: 280px; width: 560px; height: 440px;">
     <div class="window-header">
       <div class="window-controls">
@@ -1244,7 +1334,7 @@ Type 'help' to see available commands.</div>
 
       <article class="project">
         <div class="project-meta">
-          <span class="tag">Open Source &middot; PR in review</span>
+          <span class="tag">Open Source &middot; PR merged</span>
           <span class="tag mono">TypeScript &middot; Online ads</span>
         </div>
         <h3>Prebid.js &mdash; Wrong Winner in Ad Auctions</h3>
@@ -1258,7 +1348,7 @@ Type 'help' to see available commands.</div>
         <ul class="findings">
           <li>With recent exchange rates, a bid of 40,000 Indonesian rupiah was valued at $4 instead of <strong>$2.17</strong>, enough to beat a $3 bid.</li>
           <li>Added two tests that fail on the old code. The project&rsquo;s other 33,000 tests still pass.</li>
-          <li>Made with Claude Code, which is credited in the pull request. Status: <strong>open, awaiting maintainer review</strong>.</li>
+          <li>Made with Claude Code, which is credited in the pull request. Status: <strong>merged</strong>.</li>
         </ul>
         <div class="project-links">
           <a href="https://github.com/prebid/Prebid.js/pull/16647" target="_blank" rel="noopener">Pull request &#8599;</a>
@@ -1359,7 +1449,7 @@ Type 'help' to see available commands.</div>
 
       <article class="project">
         <div class="project-meta">
-          <span class="tag">Open Source · PR in review</span>
+          <span class="tag">Open Source · PR merged</span>
           <span class="tag mono">Python · AI search · pytest</span>
         </div>
         <h3>Feast &mdash; Lost Text in AI Search</h3>
@@ -1374,7 +1464,7 @@ Type 'help' to see available commands.</div>
           <li>On a 400-word sample with long words, lost text went from <strong>257 words to 0</strong>.</li>
           <li>Chunks were cut at 500 characters, but the next one still started a fixed number of words later. Now it starts from where the last one ended.</li>
           <li>Checked on 20,554 random documents: no text lost to the limit, and unchanged output where the limit doesn&rsquo;t apply.</li>
-          <li>Added four tests that fail on the old code. Status: <strong>open, awaiting maintainer review</strong>.</li>
+          <li>Added four tests that fail on the old code. Status: <strong>merged</strong>.</li>
         </ul>
         <div class="project-links">
           <a href="https://github.com/feast-dev/feast/pull/7440" target="_blank" rel="noopener">Pull request ↗</a>
@@ -1464,6 +1554,47 @@ Type 'help' to see available commands.</div>
           <a href="https://nothing17777.github.io/melt-map/" target="_blank" rel="noopener">Live ↗</a>
           <a href="https://github.com/nothing17777/melt-map" target="_blank" rel="noopener">GitHub ↗</a>
           <a href="https://github.com/tylerhoong-rgb/School-Heat-Exposure-/pulls?q=is%3Apr+author%3Anothing17777+is%3Amerged" target="_blank" rel="noopener">Merged PRs ↗</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="win-side-swipeahead" class="mac-window" style="top: 60px; left: 300px; width: 560px; height: 520px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">Swipe Ahead</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Side Project &middot; Video</span>
+          <span class="tag mono">JavaScript &middot; Streaming &middot; Simulation</span>
+        </div>
+        <h3>Swipe Ahead &mdash; Which Video Should Load Next?</h3>
+        <div class="tech-stack">
+          <span class="tech-badge tech-badge-text">JavaScript</span>
+          <span class="tech-badge tech-badge-text">Node.js</span>
+          <span class="tech-badge tech-badge-text">GitHub Actions</span>
+        </div>
+        <a class="project-preview" href="https://nothing17777.github.io/swipe-ahead/" target="_blank" rel="noopener"><img src="assets/previews/preview-swipe-ahead.jpg" alt="Two phones playing the same video feed, with the downloaded seconds of each video below" loading="lazy"></a>
+        <p>
+          A short-video feed has to download videos before you swipe to them. Too little and you wait; too much and the data is thrown away. This player works out how likely you are to swipe and downloads the second of video you are most likely to need soon.
+        </p>
+        <ul class="findings">
+          <li>Try it live: two phones share one connection and your swipe moves both, so you can see which one makes you wait.</li>
+          <li>On simulated mobile data, <strong>94%</strong> of videos started instantly, against 85% and 89% for two fixed recipes. Measured on 200 sessions kept out of tuning.</li>
+          <li>On Wi-Fi it also threw away the least data: <strong>17%</strong>, against 20% and 31%.</li>
+          <li>It has a cost: on a poor train connection it throws away 25%, more than either recipe. Viewers and networks are simulated.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://nothing17777.github.io/swipe-ahead/" target="_blank" rel="noopener">Live &#8599;</a>
+          <a href="https://github.com/nothing17777/swipe-ahead" target="_blank" rel="noopener">GitHub &#8599;</a>
         </div>
       </article>
 
