@@ -123,7 +123,7 @@ Type 'help' to see available commands.</div>
         <li><strong>Vacation Inn LA</strong> Software engineer intern, now</li>
         <li><strong>IDX Exchange</strong> Made a home search 69&times; faster</li>
         <li><strong>IPMD</strong> Built AI search for a mobile app</li>
-        <li><strong>Open source</strong> 9 merged, 6 in review</li>
+        <li><strong>Open source</strong> 9 merged, 7 in review</li>
       </ul>
       <div class="about-actions">
         <a class="about-btn about-btn-primary" href="assets/resume.pdf" target="_blank" rel="noopener">Download résumé</a>
@@ -593,6 +593,10 @@ Type 'help' to see available commands.</div>
     <div class="window-content">
       <div class="folder-grid">
         <div class="folder-group-label">open source</div>
+        <div class="folder-icon" data-app="oss-adk" tabindex="0" role="button">
+          <img src="assets/icons/oss-adk.svg" alt="" draggable="false">
+          <span>Google ADK</span>
+        </div>
         <div class="folder-icon" data-app="oss-fluentui" tabindex="0" role="button">
           <img src="assets/icons/oss-fluentui.svg" alt="" draggable="false">
           <span>Fluent UI</span>
@@ -1242,6 +1246,46 @@ Type 'help' to see available commands.</div>
           <li>Reruns reproduce exactly: temperature 0, fixed seed, and exact-scan vector retrieval
             with tie-breaking <code>ORDER BY</code> instead of an approximate index.</li>
         </ul>
+      </article>
+
+    </div>
+  </div>
+
+  <div id="win-oss-adk" class="mac-window" style="top: 60px; left: 265px; width: 560px; height: 520px;">
+    <div class="window-header">
+      <div class="window-controls">
+        <button class="control-btn close-btn" aria-label="Close"></button>
+        <button class="control-btn min-btn" aria-label="Minimize"></button>
+        <button class="control-btn max-btn" aria-label="Maximize"></button>
+      </div>
+      <div class="window-title">Google ADK &mdash; Open Source</div>
+    </div>
+    <div class="window-content projects-app">
+
+      <article class="project">
+        <div class="project-meta">
+          <span class="tag">Open Source &middot; PR in review</span>
+          <span class="tag mono">TypeScript &middot; AI agents</span>
+        </div>
+        <h3>Google Agent Development Kit &mdash; Tool Calls That Got Lost</h3>
+        <div class="tech-stack">
+          <span class="tech-badge tech-badge-text">TypeScript</span>
+          <span class="tech-badge tech-badge-text">Node.js</span>
+          <span class="tech-badge tech-badge-text">Vitest</span>
+        </div>
+        <p>
+          The Agent Development Kit is Google&rsquo;s open-source toolkit for building AI agents. When Google&rsquo;s Gemma 3 model asked to save text that had a code block in it, such as a README, the toolkit misread the request. The file was never saved, and the user saw raw JSON.
+        </p>
+        <ul class="findings">
+          <li>Found by reading the code; nobody had reported it. The toolkit took the code block inside the text for the wrapper around the whole request.</li>
+          <li>Ran a full agent against a stand-in model server: before the fix the tool never ran, and after it the file content arrives intact.</li>
+          <li>The new tests fail on the old code. All <strong>17,663 unit tests</strong> pass.</li>
+          <li>Made with Claude Code, which is credited in the pull request. Status: <strong>open, awaiting maintainer review</strong>.</li>
+        </ul>
+        <div class="project-links">
+          <a href="https://github.com/google/adk-js/pull/1781" target="_blank" rel="noopener">Pull request &#8599;</a>
+          <a href="https://github.com/google/adk-js" target="_blank" rel="noopener">Project &#8599;</a>
+        </div>
       </article>
 
     </div>

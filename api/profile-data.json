@@ -17,7 +17,7 @@
       "summer 2027",
       "ucla"
     ],
-    "body": "Tim Zhang is a software engineer and Computer Science undergraduate at UCLA, graduating May 2028. He is looking for a summer 2027 software engineering internship. He is now a software engineer intern at Vacation Inn LA. At IDX Exchange he made the slowest home search 69 times faster, and at IPMD he built AI search for a mobile app. In open source he has 9 merged pull requests and 6 in review. Good projects to try live in the browser: Ad Signal Lab (an ad budget game), Private Match (match two customer lists, then attack them), Raft Database (crash servers and try to lose data), Live Notebooks (computer vision and AI demos) and IDX Property Search. He uses AI coding agents in his daily work."
+    "body": "Tim Zhang is a software engineer and Computer Science undergraduate at UCLA, graduating May 2028. He is looking for a summer 2027 software engineering internship. He is now a software engineer intern at Vacation Inn LA. At IDX Exchange he made the slowest home search 69 times faster, and at IPMD he built AI search for a mobile app. In open source he has 9 merged pull requests and 7 in review. Good projects to try live in the browser: Ad Signal Lab (an ad budget game), Private Match (match two customer lists, then attack them), Raft Database (crash servers and try to lose data), Live Notebooks (computer vision and AI demos) and IDX Property Search. He uses AI coding agents in his daily work."
   },
   {
     "id": "contact",
@@ -216,6 +216,22 @@
       "mysql"
     ],
     "body": "Group final project for COM SCI 35L (Software Construction): a UCLA-specific delivery request service connecting students who need something delivered on campus with peers willing to help. Real-time interactive campus map (Leaflet / React-Leaflet) tracks requests through Open, Accepted, and Completed states. Full-stack build: React + Vite + Tailwind frontend, Node/Express API, MySQL via Sequelize, Redis-backed sessions, JWT access/refresh token auth, photo-upload delivery confirmation, and route calculation via the OpenRouteService API. Designed collaboratively with a full SDLC artifact set (ER diagram, request/state diagrams, sequence diagrams) before implementation."
+  },
+  {
+    "id": "oss-adk",
+    "title": "Google Agent Development Kit (ADK) - Open Source Contribution",
+    "tags": [
+      "project",
+      "open source",
+      "contribution",
+      "pull request",
+      "google",
+      "adk",
+      "ai agents",
+      "gemma",
+      "typescript"
+    ],
+    "body": "The Agent Development Kit (ADK) is Google's open-source toolkit for building AI agents. When Google's Gemma 3 model asked to run a tool with text that had a code block in it, such as a README to save, the toolkit misread the request: the tool never ran and the user saw raw JSON. Tim's pull request to the TypeScript version fixes this. The new tests fail on the old code, and all 17,663 unit tests pass. A full agent run against a stand-in model server confirmed it; it was not tested on a live Gemma model. Made with Claude Code, which is credited in the pull request. Status: open, awaiting maintainer review. It is not merged yet. Link: https://github.com/google/adk-js/pull/1781"
   },
   {
     "id": "oss-fluentui",
