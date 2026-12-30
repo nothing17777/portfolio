@@ -123,7 +123,7 @@ Type 'help' to see available commands.</div>
         <li><strong>Vacation Inn LA</strong> Software engineer intern, now</li>
         <li><strong>IDX Exchange</strong> Made a home search 69&times; faster</li>
         <li><strong>IPMD</strong> Built AI search for a mobile app</li>
-        <li><strong>Open source</strong> 8 merged, 8 in review</li>
+        <li><strong>Open source</strong> 9 merged, 6 in review</li>
       </ul>
       <div class="about-actions">
         <a class="about-btn about-btn-primary" href="assets/resume.pdf" target="_blank" rel="noopener">Download résumé</a>
@@ -593,10 +593,6 @@ Type 'help' to see available commands.</div>
     <div class="window-content">
       <div class="folder-grid">
         <div class="folder-group-label">open source</div>
-        <div class="folder-icon" data-app="oss-rspack" tabindex="0" role="button">
-          <img src="assets/icons/oss-rspack.svg" alt="" draggable="false">
-          <span>Rspack</span>
-        </div>
         <div class="folder-icon" data-app="oss-fluentui" tabindex="0" role="button">
           <img src="assets/icons/oss-fluentui.svg" alt="" draggable="false">
           <span>Fluent UI</span>
@@ -1251,46 +1247,6 @@ Type 'help' to see available commands.</div>
     </div>
   </div>
 
-  <div id="win-oss-rspack" class="mac-window" style="top: 60px; left: 265px; width: 560px; height: 520px;">
-    <div class="window-header">
-      <div class="window-controls">
-        <button class="control-btn close-btn" aria-label="Close"></button>
-        <button class="control-btn min-btn" aria-label="Minimize"></button>
-        <button class="control-btn max-btn" aria-label="Maximize"></button>
-      </div>
-      <div class="window-title">Rspack &mdash; Open Source</div>
-    </div>
-    <div class="window-content projects-app">
-
-      <article class="project">
-        <div class="project-meta">
-          <span class="tag">Open Source &middot; PR in review</span>
-          <span class="tag mono">Rust &middot; Build tools</span>
-        </div>
-        <h3>Rspack &mdash; The Build Deleted Code the App Needed</h3>
-        <div class="tech-stack">
-          <span class="tech-badge tech-badge-text">Rust</span>
-          <span class="tech-badge tech-badge-text">TypeScript</span>
-          <span class="tech-badge tech-badge-text">Rstest</span>
-        </div>
-        <p>
-          Rspack is ByteDance&rsquo;s open-source bundler, written in Rust. It packs an app&rsquo;s code for release and removes the parts nobody uses. In one common pattern it removed a part that was used, so the app worked in development and crashed in production.
-        </p>
-        <ul class="findings">
-          <li>A developer reported one case. I tested 12 ways of writing the same thing and found the bug in 5, including JSON files and nested values.</li>
-          <li>The cause: Rspack treated <code>require()</code> as if it were <code>import</code>, where the word <code>default</code> means something else. It now treats them separately.</li>
-          <li>The new test fails on the old code. In the full suite 9,885 tests pass; 2 fail from a crash that also happens in those tests without the change.</li>
-          <li>Made with Claude Code, which is credited in the pull request. Status: <strong>open, awaiting maintainer review</strong>.</li>
-        </ul>
-        <div class="project-links">
-          <a href="https://github.com/web-infra-dev/rspack/pull/18519" target="_blank" rel="noopener">Pull request &#8599;</a>
-          <a href="https://github.com/web-infra-dev/rspack" target="_blank" rel="noopener">Project &#8599;</a>
-        </div>
-      </article>
-
-    </div>
-  </div>
-
   <div id="win-oss-fluentui" class="mac-window" style="top: 60px; left: 295px; width: 560px; height: 520px;">
     <div class="window-header">
       <div class="window-controls">
@@ -1342,7 +1298,7 @@ Type 'help' to see available commands.</div>
 
       <article class="project">
         <div class="project-meta">
-          <span class="tag">Open Source &middot; 2 PRs in review</span>
+          <span class="tag">Open Source &middot; 1 PR merged, 1 in review</span>
           <span class="tag mono">TypeScript &middot; Mobile and web apps</span>
         </div>
         <h3>Lynx &mdash; Two Fixes in TikTok&rsquo;s App Framework</h3>
@@ -1357,7 +1313,7 @@ Type 'help' to see available commands.</div>
         <ul class="findings">
           <li>A bundle that holds only data threw an error each time it loaded on the web. Now it loads cleanly. The web engine&rsquo;s <strong>634 tests</strong> pass.</li>
           <li>Tests could show an element as hidden when it was visible on a real phone, because old styles were never cleared. The test tools now match the phone.</li>
-          <li>Added tests that fail on the old code for both fixes. Made with Claude Code, which is credited in the pull requests. Status: <strong>open, awaiting maintainer review</strong>.</li>
+          <li>Added tests that fail on the old code for both fixes. Made with Claude Code, which is credited in the pull requests. Status: <strong>web fix merged</strong>, test tools fix awaiting maintainer review.</li>
         </ul>
         <div class="project-links">
           <a href="https://github.com/lynx-family/lynx-stack/pull/4718" target="_blank" rel="noopener">Web fix &#8599;</a>

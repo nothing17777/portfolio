@@ -17,7 +17,7 @@
       "summer 2027",
       "ucla"
     ],
-    "body": "Tim Zhang is a software engineer and Computer Science undergraduate at UCLA, graduating May 2028. He is looking for a summer 2027 software engineering internship. He is now a software engineer intern at Vacation Inn LA. At IDX Exchange he made the slowest home search 69 times faster, and at IPMD he built AI search for a mobile app. In open source he has 8 merged pull requests and 8 in review. Good projects to try live in the browser: Ad Signal Lab (an ad budget game), Private Match (match two customer lists, then attack them), Raft Database (crash servers and try to lose data), Live Notebooks (computer vision and AI demos) and IDX Property Search. He uses AI coding agents in his daily work."
+    "body": "Tim Zhang is a software engineer and Computer Science undergraduate at UCLA, graduating May 2028. He is looking for a summer 2027 software engineering internship. He is now a software engineer intern at Vacation Inn LA. At IDX Exchange he made the slowest home search 69 times faster, and at IPMD he built AI search for a mobile app. In open source he has 9 merged pull requests and 6 in review. Good projects to try live in the browser: Ad Signal Lab (an ad budget game), Private Match (match two customer lists, then attack them), Raft Database (crash servers and try to lose data), Live Notebooks (computer vision and AI demos) and IDX Property Search. He uses AI coding agents in his daily work."
   },
   {
     "id": "contact",
@@ -218,23 +218,6 @@
     "body": "Group final project for COM SCI 35L (Software Construction): a UCLA-specific delivery request service connecting students who need something delivered on campus with peers willing to help. Real-time interactive campus map (Leaflet / React-Leaflet) tracks requests through Open, Accepted, and Completed states. Full-stack build: React + Vite + Tailwind frontend, Node/Express API, MySQL via Sequelize, Redis-backed sessions, JWT access/refresh token auth, photo-upload delivery confirmation, and route calculation via the OpenRouteService API. Designed collaboratively with a full SDLC artifact set (ER diagram, request/state diagrams, sequence diagrams) before implementation."
   },
   {
-    "id": "oss-rspack",
-    "title": "Rspack - Open Source Contribution",
-    "tags": [
-      "project",
-      "open source",
-      "contribution",
-      "pull request",
-      "rspack",
-      "bytedance",
-      "tiktok",
-      "rust",
-      "bundler",
-      "build tools"
-    ],
-    "body": "Rspack is ByteDance's open-source web bundler, written in Rust. It packs an app's code for release and removes unused parts. When code read a CommonJS module's default property through a require() variable, Rspack removed that property by mistake, so the app crashed in production. Tim's pull request fixes the reported case and related ones: nested destructuring, JSON files and require() with a computed path. The new test fails on the old code. Made with Claude Code, which is credited in the pull request. Status: open, awaiting maintainer review. It is not merged yet. Link: https://github.com/web-infra-dev/rspack/pull/18519"
-  },
-  {
     "id": "oss-fluentui",
     "title": "Microsoft Fluent UI - Open Source Contribution",
     "tags": [
@@ -264,7 +247,7 @@
       "mobile",
       "typescript"
     ],
-    "body": "Lynx is the open-source framework from TikTok's parent company, ByteDance, for building mobile and web apps from one codebase. Tim opened two pull requests that fix bugs developers had reported. One stops a bundle that holds only data from throwing an error each time it loads on the web; the web engine's 634 tests pass. The other makes the test tools clear old styles as a real phone does, so tests no longer show a visible element as hidden. Both add tests that fail on the old code. Made with Claude Code, which is credited in the pull requests. Status: both open, awaiting maintainer review. They are not merged yet. Links: https://github.com/lynx-family/lynx-stack/pull/4718 https://github.com/lynx-family/lynx-stack/pull/4719"
+    "body": "Lynx is the open-source framework from TikTok's parent company, ByteDance, for building mobile and web apps from one codebase. Tim opened two pull requests that fix bugs developers had reported. One stops a bundle that holds only data from throwing an error each time it loads on the web; the web engine's 634 tests pass. The other makes the test tools clear old styles as a real phone does, so tests no longer show a visible element as hidden. Both add tests that fail on the old code. Made with Claude Code, which is credited in the pull requests. Status: the web fix was merged in December 2026. The test tools fix is open, awaiting maintainer review. Links: https://github.com/lynx-family/lynx-stack/pull/4718 https://github.com/lynx-family/lynx-stack/pull/4719"
   },
   {
     "id": "oss-echarts",
