@@ -4,7 +4,7 @@
     ['side-idx', 'Home search over 55,212 listings, 69× faster'],
     ['side-swipeahead', 'Swipe two phones, see which one waits'],
     ['side-adsignal', 'Spend a budget, find the ads that work'],
-    ['side-privatematch', 'Match two lists, then try to steal them'],
+    ['side-raft', 'Crash the servers, try to lose data'],
   ];
   const TRY = [
     ['proj-rge', 'Two real photos joined as you watch'],

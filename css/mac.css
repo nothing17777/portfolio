@@ -137,6 +137,9 @@ button, input{ font-family: inherit; }
   .finder-side{ display: none; }
   .dock{ justify-content: flex-start; }
   .dock-icon{ flex: none; }
+  .dock{ gap: 4px; padding-inline: 8px; }
+  .dock-icon{ width: 44px; }
+  .dock-icon span{ font-size: 0.54rem; letter-spacing: -0.01em; }
   .launchpad-grid{ grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 20px 6px; }
   .launchpad-app{ font-size: 12px; }
   .launchpad-app img{ width: 56px; height: 56px; }
